@@ -655,6 +655,7 @@ export function buildSameWavelengthPlayerView(
         ? sameWavelengthPoints(match.turn.target, match.turn.agreedGuess)
         : null,
     deadlineAtMs: match.turn.deadlineAtMs,
+    serverNowMs: now,
     remainingSeconds:
       match.turn.deadlineAtMs === null
         ? null

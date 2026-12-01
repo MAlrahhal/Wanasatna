@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { SameWavelengthPlayerView, SameWavelengthResultEntry } from '@wanasatna/shared';
 import { SAME_WAVELENGTH_GAME_ID } from '@wanasatna/shared';
 import { GameScreen } from '@/components/game/game-card';
@@ -14,6 +14,7 @@ import { useGameShell } from '@/contexts/game-shell-context';
 import { sameWavelengthExperienceMeta } from '@/lib/game/experimental-game-experience';
 import { cn } from '@/lib/utils';
 import { SameWavelengthSpectrum, type SpectrumMarker } from './spectrum-control';
+import { sameWavelengthDisplayClock, type SameWavelengthDisplayClock } from './display-clock';
 import { useSameWavelengthPlayerView } from './use-player-view';
 
 const teamName = { red: 'الفريق الأحمر', blue: 'الفريق الأزرق' } as const;
@@ -22,6 +23,7 @@ const resultTones = ['cyan', 'violet', 'emerald'] as const;
 export function SameWavelengthGameScreen() {
   const { state: shell } = useGameShell();
   const setExperienceMeta = useSetGameExperienceMeta();
+  const displayClock = useRef<SameWavelengthDisplayClock | null>(null);
   const enabled = shell?.gameId === SAME_WAVELENGTH_GAME_ID && shell.phase === 'PLAYING';
   const {
     view,
@@ -37,12 +39,16 @@ export function SameWavelengthGameScreen() {
 
   useEffect(() => {
     if (!enabled) {
+      displayClock.current = null;
       setExperienceMeta(null);
       return;
     }
+    displayClock.current = view
+      ? sameWavelengthDisplayClock(displayClock.current, view, Date.now())
+      : null;
     setExperienceMeta(
       view
-        ? sameWavelengthExperienceMeta(view)
+        ? sameWavelengthExperienceMeta(view, displayClock.current?.deadlineAtMs ?? null)
         : { gameName: 'على نفس الموجة', gameIcon: '〰️', phaseLabel: 'جارٍ التحميل…' },
     );
   }, [enabled, setExperienceMeta, view]);

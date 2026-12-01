@@ -194,7 +194,10 @@ export function eyewitnessExperienceMeta(view: EyewitnessPlayerView): GameExperi
   };
 }
 
-export function sameWavelengthExperienceMeta(view: SameWavelengthPlayerView): GameExperienceMeta {
+export function sameWavelengthExperienceMeta(
+  view: SameWavelengthPlayerView,
+  displayDeadlineAtMs: number | null = view.deadlineAtMs,
+): GameExperienceMeta {
   const team = view.activeTeam === 'red' ? 'الفريق الأحمر' : 'الفريق الأزرق';
   return {
     gameName: 'على نفس الموجة',
@@ -219,7 +222,7 @@ export function sameWavelengthExperienceMeta(view: SameWavelengthPlayerView): Ga
         : `الملمّح: ${view.clueGiverName ?? '—'}`,
     currentRound: view.currentRound,
     totalRounds: view.totalRounds,
-    timer: countdown(view.deadlineAtMs),
+    timer: countdown(displayDeadlineAtMs),
     leaderboardEntries:
       view.mode === 'individual'
         ? view.leaderboard.map((entry) => ({

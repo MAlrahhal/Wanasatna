@@ -167,9 +167,11 @@ test('only the current clue giver sees the secret target before reveal', () => {
   const match = create('individual');
   const clueGiver = match.turn.clueGiverPlayerId!;
   const guesser = match.playerIds.find((id) => id !== clueGiver)!;
-  const clueView = buildSameWavelengthPlayerView(match, clueGiver, shell(match));
+  const clueView = buildSameWavelengthPlayerView(match, clueGiver, shell(match), 1_000);
   const guesserView = buildSameWavelengthPlayerView(match, guesser, shell(match));
   const spectatorView = buildSameWavelengthPlayerView(match, 'spectator', shell(match));
+  assert.equal(clueView.deadlineAtMs! - clueView.serverNowMs, 40_000);
+  assert.equal(clueView.settings.clueSeconds, 40);
   assert.equal(clueView.privateTarget, match.turn.target);
   assert.equal(guesserView.privateTarget, null);
   assert.equal(spectatorView.privateTarget, null);

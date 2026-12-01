@@ -13,6 +13,7 @@ import {
   SAME_WAVELENGTH_CONFIRM_EVENT,
   SAME_WAVELENGTH_GAME_ID,
   SAME_WAVELENGTH_NEXT_EVENT,
+  SAME_WAVELENGTH_PHASE_CHANGED_EVENT,
   SAME_WAVELENGTH_PROPOSE_EVENT,
   SAME_WAVELENGTH_SUBMIT_CLUE_EVENT,
   SAME_WAVELENGTH_SYNC_EVENT,
@@ -92,6 +93,33 @@ async function syncView(socket: Socket): Promise<SameWavelengthPlayerView> {
   assert.equal(response.success, true, response.success ? '' : response.error.message);
   if (!response.success) throw new Error(response.error.message);
   return response.data.view;
+}
+
+function waitForSameWavelengthPhase(
+  socket: Socket,
+  phase: SameWavelengthPlayerView['phase'],
+  timeoutMs: number,
+): Promise<SameWavelengthPlayerView> {
+  return new Promise((resolve, reject) => {
+    const timeout = setTimeout(() => {
+      socket.off(SAME_WAVELENGTH_PHASE_CHANGED_EVENT, onChange);
+      reject(new Error(`Timed out waiting for ${phase}`));
+    }, timeoutMs);
+    const onChange = async () => {
+      try {
+        const view = await syncView(socket);
+        if (view.phase !== phase) return;
+        clearTimeout(timeout);
+        socket.off(SAME_WAVELENGTH_PHASE_CHANGED_EVENT, onChange);
+        resolve(view);
+      } catch (error) {
+        clearTimeout(timeout);
+        socket.off(SAME_WAVELENGTH_PHASE_CHANGED_EVENT, onChange);
+        reject(error);
+      }
+    };
+    socket.on(SAME_WAVELENGTH_PHASE_CHANGED_EVENT, onChange);
+  });
 }
 
 function waitForPlayingShell(socket: Socket): Promise<GameShellState> {
@@ -510,6 +538,62 @@ async function main(): Promise<void> {
         settleSameWavelengthDeadline(io, room.created.room.id, guessingDeadline!),
         false,
       );
+    });
+
+    await test('natural 40-second timeout and 10-second results transition use server deadlines', async () => {
+      const room = await createSelectedRoom({
+        baseUrl,
+        token: admin.token,
+        guestNames: ['لاعب أول', 'لاعب ثان'],
+        sockets,
+        roomIds,
+      });
+      const shellReady = waitForPlayingShell(room.host);
+      const started = await ack<Ack<unknown>>(room.host, GAME_SHELL_START_FROM_LOBBY_EVENT, {
+        gameId: SAME_WAVELENGTH_GAME_ID,
+      });
+      assert.equal(started.success, true);
+      await shellReady;
+      const participants = [{ socket: room.host, session: room.created }, ...room.guests];
+      const views = await Promise.all(participants.map((entry) => syncView(entry.socket)));
+      const clueIndex = views.findIndex((view) => view.isClueGiver);
+      const guesserIndex = views.findIndex((view) => !view.isClueGiver);
+      assert.ok(clueIndex >= 0 && guesserIndex >= 0);
+      assert.equal(views[clueIndex]!.settings.clueSeconds, 40);
+      const clue = await ack<Ack<ViewData>>(
+        participants[clueIndex]!.socket,
+        SAME_WAVELENGTH_SUBMIT_CLUE_EVENT,
+        { turnId: views[clueIndex]!.turnId, clue: 'شيء هادئ', requestId: randomUUID() },
+      );
+      assert.equal(clue.success, true);
+      if (!clue.success) return;
+      const guessing = clue.data.view;
+      assert.equal(guessing.settings.guessingSeconds, 40);
+      assert.equal(guessing.deadlineAtMs! - guessing.serverNowMs <= 40_000, true);
+      assert.equal(guessing.deadlineAtMs! - guessing.serverNowMs >= 39_000, true);
+      const proposal = await ack<Ack<ViewData>>(
+        participants[guesserIndex]!.socket,
+        SAME_WAVELENGTH_PROPOSE_EVENT,
+        { turnId: guessing.turnId, position: 0, requestId: randomUUID() },
+      );
+      assert.equal(proposal.success, true);
+      const startMs = Date.now();
+      const resultsPromise = waitForSameWavelengthPhase(room.host, 'turn-results', 45_000);
+      const results = await resultsPromise;
+      assert.ok(Date.now() - startMs >= 38_000, 'unconfirmed selection cannot end guessing early');
+      assert.equal(results.resultReason, 'scored');
+      assert.equal(
+        results.roundResults.find(
+          (entry) => entry.playerId === participants[guesserIndex]!.session.player.id,
+        )?.guess,
+        0,
+      );
+      assert.equal(results.deadlineAtMs! - results.serverNowMs <= 10_000, true);
+      const nextPromise = waitForSameWavelengthPhase(room.host, 'clue-writing', 15_000);
+      const next = await nextPromise;
+      assert.equal(next.currentRound, 2);
+      assert.notEqual(next.turnId, guessing.turnId);
+      assert.equal(next.deadlineAtMs! - next.serverNowMs <= 40_000, true);
     });
 
     await test('individual mode completes five rounds with private guesses and authoritative scoring', async () => {

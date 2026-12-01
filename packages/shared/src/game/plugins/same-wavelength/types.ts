@@ -115,6 +115,7 @@ export type SameWavelengthPlayerView = {
   turnCloseness: number | null;
   turnPoints: number | null;
   deadlineAtMs: number | null;
+  serverNowMs: number;
   remainingSeconds: number | null;
   roundResults: SameWavelengthResultEntry[];
   leaderboard: SameWavelengthLeaderboardEntry[];

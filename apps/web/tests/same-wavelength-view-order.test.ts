@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import type { SameWavelengthPlayerView } from '@wanasatna/shared';
+import { sameWavelengthDisplayClock } from '../plugins/same-wavelength/display-clock';
 import { shouldAcceptSameWavelengthView } from '../plugins/same-wavelength/view-order';
 
 function view(overrides: Partial<SameWavelengthPlayerView> = {}): SameWavelengthPlayerView {
@@ -37,6 +38,7 @@ function view(overrides: Partial<SameWavelengthPlayerView> = {}): SameWavelength
     turnCloseness: null,
     turnPoints: null,
     deadlineAtMs: 50_000,
+    serverNowMs: 10_000,
     remainingSeconds: 40,
     roundResults: [],
     leaderboard: [],
@@ -87,4 +89,24 @@ assert.equal(
   'a new match is accepted',
 );
 
-console.log('6 passed, 0 failed');
+const behindClock = sameWavelengthDisplayClock(null, view(), -5_000);
+assert.equal(behindClock?.deadlineAtMs, 35_000);
+assert.equal(Math.ceil((behindClock!.deadlineAtMs - -5_000) / 1000), 40);
+assert.equal(
+  sameWavelengthDisplayClock(behindClock, view({ serverNowMs: 15_000 }), 0)?.deadlineAtMs,
+  35_000,
+  'a same-phase resync cannot add time',
+);
+const resultsClock = sameWavelengthDisplayClock(
+  behindClock,
+  view({ phase: 'turn-results', deadlineAtMs: 60_000, serverNowMs: 50_000 }),
+  35_000,
+);
+assert.equal(resultsClock?.deadlineAtMs, 45_000, 'results display its real ten-second deadline');
+assert.equal(
+  sameWavelengthDisplayClock(resultsClock, view({ matchId: 'match-2' }), 0)?.deadlineAtMs,
+  40_000,
+  'a new match gets a fresh clock',
+);
+
+console.log('10 passed, 0 failed');
