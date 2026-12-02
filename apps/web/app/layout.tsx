@@ -75,13 +75,15 @@ export default function RootLayout({
       dir="rtl"
       className={`${tajawal.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <Script
-        id="google-adsense"
-        async
-        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6489048987333106"
-        crossOrigin="anonymous"
-        strategy="beforeInteractive"
-      />
+      <head>
+        <Script
+          id="google-adsense"
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6489048987333106"
+          crossOrigin="anonymous"
+          strategy="beforeInteractive"
+        />
+      </head>
       <body className="relative flex min-h-full flex-col overflow-x-hidden">
         <div aria-hidden className="wanas-site-bg-pattern" />
         <div className="relative z-10 flex min-h-full flex-1 flex-col">

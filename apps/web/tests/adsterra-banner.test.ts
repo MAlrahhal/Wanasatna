@@ -214,6 +214,7 @@ async function main(): Promise<void> {
   assert.match(nativePlacement, /enqueueAdsterraNative/);
   assert.match(nativePlacement, /if \(!host \|\| !ADSTERRA_NATIVE_ADS_ENABLED\)/);
   assert.match(nativePlacement, /fallbackAfterMs/);
+  assert.equal([...nativePlacement.matchAll(/max-h-80 w-full min-w-0 overflow-hidden/g)].length, 2);
   assert.doesNotMatch(nativePlacement, /fixed|sticky|absolute|scale/);
   assert.match(resultsPlacement, /unit="results-native"/);
   assert.match(resultsPlacement, /fallbackAfterMs=\{RESULTS_NATIVE_FALLBACK_MS\}/);
@@ -227,8 +228,10 @@ async function main(): Promise<void> {
   ].join('\n');
   assert.match(productionPlacementSources, /placement="game-chat-rectangle"/);
   assert.match(productionPlacementSources, /placement="lobby-players-rectangle"/);
+  const rootLayout = read('app/layout.tsx');
+  assert.match(rootLayout, /<head>[\s\S]*<Script[\s\S]*id="google-adsense"[\s\S]*<\/head>/);
   assert.doesNotMatch(
-    read('app/layout.tsx'),
+    rootLayout,
     /highrevenueformat|profitableratecpmnetwork|bauval\.org|AdsterraBanner|AdPlacement/,
   );
 

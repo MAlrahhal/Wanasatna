@@ -71,12 +71,16 @@ export function NativeAdPlacement({
 
   return (
     <aside
-      className={cn('w-full min-w-0 overflow-hidden', className)}
+      className={cn('max-h-80 w-full min-w-0 overflow-hidden', className)}
       aria-hidden="true"
       data-ad-provider="adsterra-native"
       data-ad-placement={unit}
     >
-      <div ref={hostRef} className="w-full min-w-0 overflow-hidden" data-native-ad-host={unit} />
+      <div
+        ref={hostRef}
+        className="max-h-80 w-full min-w-0 overflow-hidden"
+        data-native-ad-host={unit}
+      />
     </aside>
   );
 }
