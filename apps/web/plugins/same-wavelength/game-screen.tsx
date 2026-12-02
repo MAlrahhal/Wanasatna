@@ -147,8 +147,11 @@ function CluePhase(props: {
   return (
     <section className="border-wanas-border bg-wanas-surface space-y-4 rounded-2xl border p-4 sm:p-5">
       <div className="flex justify-center">
-        <h2 className="rounded-full border border-amber-300/50 bg-amber-300/10 px-4 py-2 text-sm font-black text-amber-100">
-          الهدف السري: <bdi dir="ltr">{target}</bdi>
+        <h2 className="inline-flex items-baseline gap-2 rounded-full border border-amber-300/20 bg-amber-300/[0.06] px-3 py-1.5 text-xs font-semibold text-amber-200/80">
+          <span>الهدف السري:</span>
+          <bdi dir="ltr" className="text-sm font-extrabold tabular-nums text-amber-100/90">
+            {target}
+          </bdi>
         </h2>
       </div>
 
