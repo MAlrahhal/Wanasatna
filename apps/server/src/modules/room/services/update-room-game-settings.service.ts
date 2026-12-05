@@ -17,6 +17,10 @@ import {
 } from '../../game/experimental/experimental-game-selection.store.js';
 import { serviceError } from './shared-room.service.js';
 import { setRoomGameSettingsCache } from '../room-game-settings.store.js';
+import {
+  persistExperimentalThemePreview,
+  readExperimentalThemePreview,
+} from './experimental-theme-preview.js';
 
 export type UpdateRoomGameSettingsResult = RoomActionResponse<{
   roomId: string;
@@ -70,9 +74,13 @@ export async function updateRoomGameSettings(input: {
   const merged = mergeGameSettingPatch(current, input.payload.gameId, patch.values);
   const persisted = sanitizeRoomGameSettings(merged);
   const experimentalSelection = readPersistedExperimentalGameSelection(room.gameSettings);
-  const persistedDatabaseValue = experimentalSelection
+  const withExperimentalSelection = experimentalSelection
     ? persistExperimentalGameSelection(persisted, experimentalSelection)
     : persisted;
+  const themePreview = readExperimentalThemePreview(room.gameSettings);
+  const persistedDatabaseValue = themePreview
+    ? persistExperimentalThemePreview(withExperimentalSelection, themePreview)
+    : withExperimentalSelection;
 
   await prisma.room.update({
     where: { id: input.roomId },

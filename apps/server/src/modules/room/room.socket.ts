@@ -2,6 +2,7 @@ import type { Server } from 'socket.io';
 import './room.types.js';
 import {
   registerCreateRoomHandler,
+  registerExperimentalThemePreviewHandler,
   registerDisconnectHandler,
   registerEndRoomHandler,
   registerJoinRoomHandler,
@@ -26,6 +27,7 @@ export function registerRoomSockets(io: Server): void {
     registerLockRoomHandler(io, socket);
     registerUnlockRoomHandler(io, socket);
     registerUpdateRoomGameSettingsHandler(io, socket);
+    registerExperimentalThemePreviewHandler(io, socket);
     registerUpdatePlayerAvatarHandler(io, socket);
     registerReconnectHandler(io, socket);
     registerRoomSyncHandler(io, socket);

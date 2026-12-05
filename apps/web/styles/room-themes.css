@@ -1,0 +1,324 @@
+/* Room-only structural palette. Semantic team, role, answer, canvas and spectrum colors stay untouched. */
+:root[data-room-theme] {
+  --wanas-shadow-card: 0 2px 9px rgb(17 29 55 / 0.1);
+  --wanas-shadow-card-hover: 0 4px 14px rgb(17 29 55 / 0.14);
+  --wanas-shadow-panel: 0 2px 11px rgb(17 29 55 / 0.1);
+  --wanas-game-shadow: 0 2px 10px rgb(17 29 55 / 0.1);
+  --wanas-game-shadow-hover: 0 4px 14px rgb(17 29 55 / 0.14);
+  --wanas-game-header-shadow: var(--wanas-game-shadow);
+  --background: var(--room-bg);
+  --foreground: var(--room-text);
+  --card: var(--room-panel);
+  --card-foreground: var(--room-text);
+  --popover: var(--room-panel);
+  --popover-foreground: var(--room-text);
+  --primary: var(--room-accent);
+  --primary-foreground: var(--room-on-accent);
+  --secondary: var(--room-panel-alt);
+  --secondary-foreground: var(--room-text);
+  --muted: var(--room-panel-alt);
+  --muted-foreground: var(--room-muted);
+  --accent: var(--room-panel-alt);
+  --accent-foreground: var(--room-text);
+  --border: var(--room-border);
+  --input: var(--room-border);
+  --ring: var(--room-accent);
+  --wanas-background: var(--room-bg);
+  --wanas-background-strong: var(--room-chrome);
+  --wanas-navbar: var(--room-header);
+  --wanas-hero: var(--room-bg);
+  --wanas-panel-soft: var(--room-panel);
+  --wanas-primary: var(--room-accent);
+  --wanas-primary-dark: var(--room-accent);
+  --wanas-primary-darker: var(--room-chrome);
+  --wanas-primary-soft: var(--room-accent);
+  --wanas-primary-muted: var(--room-muted);
+  --wanas-primary-surface: var(--room-panel);
+  --wanas-primary-surface-strong: var(--room-panel-alt);
+  --wanas-surface: var(--room-panel);
+  --wanas-surface-soft: var(--room-panel-alt);
+  --wanas-surface-alt: var(--room-chrome);
+  --wanas-surface-muted: var(--room-panel-alt);
+  --wanas-border: var(--room-border);
+  --wanas-border-muted: var(--room-border);
+  --wanas-border-subtle: var(--room-border);
+  --wanas-text-primary: var(--room-text);
+  --wanas-text-secondary: var(--room-secondary-text);
+  --wanas-text-muted: var(--room-muted);
+  --wanas-text-subtle: var(--room-muted);
+  --wanas-accent: var(--room-accent);
+  --wanas-accent-hover: var(--room-accent-hover);
+  --wanas-accent-soft: var(--room-panel-alt);
+  --wanas-accent-foreground: var(--room-on-accent);
+  --wanas-game-page-bg: var(--room-bg);
+  --wanas-game-structural-bg: var(--room-chrome);
+  --wanas-game-panel-bg: var(--room-panel);
+  --wanas-game-panel-border: var(--room-border);
+  --wanas-game-card: var(--room-panel);
+  --wanas-game-card-border: var(--room-border);
+  --wanas-game-accent: var(--room-accent);
+  --wanas-game-accent-foreground: var(--room-on-accent);
+  --wanas-game-accent-hover: var(--room-accent-hover);
+  --wanas-game-accent-soft: var(--room-panel-alt);
+  --wanas-game-secondary: var(--room-panel-alt);
+  --wanas-game-text-primary: var(--room-text);
+  --wanas-game-text-secondary: var(--room-secondary-text);
+  --wanas-game-text-on-structural: var(--room-text);
+  --wanas-game-text-on-structural-muted: var(--room-muted);
+  --wanas-game-doodle-pattern: none;
+}
+
+:root[data-room-theme='night-majlis'] {
+  --room-bg: #121b32;
+  --room-chrome: #1b2947;
+  --room-panel: #283651;
+  --room-panel-alt: #354362;
+  --room-border: #596581;
+  --room-text: #fff8ee;
+  --room-secondary-text: #e6d9c7;
+  --room-muted: #c5bba9;
+  --room-accent: #d6a46c;
+  --room-accent-hover: #e6b780;
+  --room-on-accent: #241b18;
+  --room-header: #233454;
+  --room-detail:
+    radial-gradient(circle at 8% 14%, #efc88e45 0 1px, transparent 2px),
+    radial-gradient(circle at 92% 23%, #efc88e35 0 1px, transparent 2px),
+    radial-gradient(ellipse at 2% 100%, #d6a46c20, transparent 42%);
+  --room-art: url('/room-themes/night-majlis.webp');
+}
+:root[data-room-theme='arcade'] {
+  --room-bg: #201b2a;
+  --room-chrome: #2b2237;
+  --room-panel: #392a44;
+  --room-panel-alt: #48354e;
+  --room-border: #765c72;
+  --room-text: #fff5f5;
+  --room-secondary-text: #e8d4df;
+  --room-muted: #ccb4c4;
+  --room-accent: #e5777e;
+  --room-accent-hover: #f09196;
+  --room-on-accent: #27171f;
+  --room-header: #39283e;
+  --room-detail:
+    repeating-linear-gradient(90deg, transparent 0 47px, #e5777e0e 48px 50px),
+    repeating-linear-gradient(0deg, transparent 0 47px, #e5777e0b 48px 50px),
+    radial-gradient(ellipse at 0% 100%, #e5777e1d, transparent 38%);
+  --room-art: url('/room-themes/arcade.webp');
+}
+:root[data-room-theme='space'] {
+  --room-bg: #0c1b3c;
+  --room-chrome: #142951;
+  --room-panel: #203862;
+  --room-panel-alt: #2a4872;
+  --room-border: #557099;
+  --room-text: #f6faff;
+  --room-secondary-text: #d5e5f6;
+  --room-muted: #b4cae2;
+  --room-accent: #83c5ef;
+  --room-accent-hover: #a3d8f8;
+  --room-on-accent: #0b2440;
+  --room-header: #1a3969;
+  --room-detail:
+    radial-gradient(circle at 14% 21%, #bad9f346 0 1px, transparent 2px),
+    radial-gradient(circle at 82% 63%, #bad9f337 0 1px, transparent 2px),
+    radial-gradient(circle at 94% 12%, #bad9f32d 0 2px, transparent 3px);
+  --room-art: url('/room-themes/space.webp');
+}
+:root[data-room-theme='infinity'] {
+  --room-bg: #e9f2fb;
+  --room-chrome: #d6e6f7;
+  --room-panel: #fcfdff;
+  --room-panel-alt: #deebf8;
+  --room-border: #b8cee5;
+  --room-text: #152c4b;
+  --room-secondary-text: #28486b;
+  --room-muted: #486885;
+  --room-accent: #366ea9;
+  --room-accent-hover: #255e9b;
+  --room-on-accent: #ffffff;
+  --room-header: #315a85;
+  --room-detail:
+    radial-gradient(ellipse at 12% 93%, #96bce639, transparent 45%),
+    radial-gradient(ellipse at 96% 0%, #b7d1ed30, transparent 35%);
+  --room-art: url('/room-themes/infinity.webp');
+}
+:root[data-room-theme='still-water'] {
+  --room-bg: #dce9ea;
+  --room-chrome: #c9dddf;
+  --room-panel: #f8fbfa;
+  --room-panel-alt: #d6e9e8;
+  --room-border: #b0cdd0;
+  --room-text: #163d47;
+  --room-secondary-text: #315963;
+  --room-muted: #53757c;
+  --room-accent: #287989;
+  --room-accent-hover: #1f6775;
+  --room-on-accent: #ffffff;
+  --room-header: #285e68;
+  --room-detail:
+    radial-gradient(ellipse at 32% 96%, #76b8bd32, transparent 46%),
+    radial-gradient(ellipse at 98% 4%, #76b8bd22, transparent 34%);
+  --room-art: url('/room-themes/still-water.webp');
+}
+:root[data-room-theme='pink-world'] {
+  --room-bg: #fff0f1;
+  --room-chrome: #f8dfe6;
+  --room-panel: #fffaf8;
+  --room-panel-alt: #f9e4ec;
+  --room-border: #e5c8d3;
+  --room-text: #532b41;
+  --room-secondary-text: #71435b;
+  --room-muted: #896377;
+  --room-accent: #ab476e;
+  --room-accent-hover: #913858;
+  --room-on-accent: #ffffff;
+  --room-header: #74425d;
+  --room-detail:
+    radial-gradient(circle at 14% 86%, #d695ab2c, transparent 32%),
+    radial-gradient(circle at 95% 10%, #e6adbf23, transparent 28%);
+  --room-art: url('/room-themes/pink-world.webp');
+}
+:root[data-room-theme='cat-cafe'] {
+  --room-bg: #f4e8da;
+  --room-chrome: #e9d5c1;
+  --room-panel: #fff8ef;
+  --room-panel-alt: #f1dfcb;
+  --room-border: #d6bda5;
+  --room-text: #4b3024;
+  --room-secondary-text: #694936;
+  --room-muted: #816450;
+  --room-accent: #8b543e;
+  --room-accent-hover: #70432f;
+  --room-on-accent: #ffffff;
+  --room-header: #694a39;
+  --room-detail:
+    radial-gradient(ellipse at 11% 90%, #bd947436, transparent 39%),
+    radial-gradient(circle at 92% 8%, #bd947426, transparent 28%);
+  --room-art: url('/room-themes/cat-cafe.webp');
+}
+:root[data-room-theme='enchanted-forest'] {
+  --room-bg: #dfebda;
+  --room-chrome: #cbdcc5;
+  --room-panel: #f8fbf2;
+  --room-panel-alt: #dcead5;
+  --room-border: #b6cdb0;
+  --room-text: #244232;
+  --room-secondary-text: #41624c;
+  --room-muted: #607866;
+  --room-accent: #447455;
+  --room-accent-hover: #365f44;
+  --room-on-accent: #ffffff;
+  --room-header: #3e6148;
+  --room-detail:
+    radial-gradient(ellipse at 10% 88%, #8db18435, transparent 40%),
+    radial-gradient(ellipse at 96% 2%, #92b28928, transparent 31%);
+  --room-art: url('/room-themes/enchanted-forest.webp');
+}
+:root[data-room-theme='dream-cloud'] {
+  --room-bg: #e8eafb;
+  --room-chrome: #d8ddf4;
+  --room-panel: #fcfaff;
+  --room-panel-alt: #e4e2f5;
+  --room-border: #cac9e6;
+  --room-text: #32365f;
+  --room-secondary-text: #50557f;
+  --room-muted: #6d7093;
+  --room-accent: #7060ad;
+  --room-accent-hover: #594b96;
+  --room-on-accent: #ffffff;
+  --room-header: #565b86;
+  --room-detail:
+    radial-gradient(ellipse at 12% 90%, #aeb5e83a, transparent 45%),
+    radial-gradient(ellipse at 96% 8%, #c6c9ee34, transparent 33%);
+  --room-art: url('/room-themes/dream-cloud.webp');
+}
+:root[data-room-theme='friendly-ghost-palace'] {
+  --room-bg: #e7e0ef;
+  --room-chrome: #d8cce6;
+  --room-panel: #fcf9ff;
+  --room-panel-alt: #e8ddf1;
+  --room-border: #d0c1df;
+  --room-text: #3e2f56;
+  --room-secondary-text: #5d4a74;
+  --room-muted: #78668c;
+  --room-accent: #765593;
+  --room-accent-hover: #61447d;
+  --room-on-accent: #ffffff;
+  --room-header: #624b79;
+  --room-detail:
+    radial-gradient(ellipse at 10% 91%, #ae8cc83a, transparent 42%),
+    radial-gradient(ellipse at 96% 8%, #c9b2db2d, transparent 30%);
+  --room-art: url('/room-themes/friendly-ghost-palace.webp');
+}
+
+:root[data-room-theme] .room-theme-surface {
+  background-color: var(--room-bg);
+  background-image: var(--room-detail);
+  isolation: isolate;
+  position: relative;
+}
+:root[data-room-theme] .font-game {
+  --wanas-game-primary-shadow: rgb(17 29 55 / 0.11);
+}
+:root[data-room-theme] header.bg-wanas-navbar :focus-visible {
+  outline: 2px solid rgb(255 255 255 / 0.9);
+  outline-offset: 2px;
+}
+:root[data-room-theme] header.bg-wanas-navbar nav[aria-label='التنقل للجوال'] > a:hover {
+  color: var(--room-text);
+}
+:root[data-room-theme] .room-theme-lobby-header {
+  background: var(--room-header);
+  border-color: rgb(255 255 255 / 0.15);
+  box-shadow: 0 3px 13px rgb(17 29 55 / 0.14);
+}
+:root[data-room-theme] .room-theme-lobby-code,
+:root[data-room-theme] .room-theme-lobby-menu,
+:root[data-room-theme] .room-theme-lobby-action {
+  background-color: color-mix(in srgb, var(--room-header) 86%, #091123);
+  border-color: rgb(255 255 255 / 0.16);
+  box-shadow: none;
+}
+@media (min-width: 1024px) {
+  :root[data-room-theme] .room-theme-lobby-menu {
+    background: transparent;
+  }
+}
+:root[data-room-theme] .room-theme-art {
+  position: fixed;
+  right: max(10px, calc((100vw - 1480px) / 2));
+  bottom: 8px;
+  z-index: -1;
+  width: clamp(290px, 30vw, 390px);
+  height: clamp(190px, 20vw, 260px);
+  background: var(--room-art) center / contain no-repeat;
+  pointer-events: none;
+  opacity: 0.94;
+}
+@media (max-width: 767px) {
+  :root[data-room-theme] .room-theme-lobby-header::after {
+    content: '';
+    position: absolute;
+    left: max(88px, calc(50% - 86px));
+    bottom: 8px;
+    width: 108px;
+    height: 95px;
+    background: var(--room-art) center / 160px auto no-repeat;
+    mask-image: radial-gradient(ellipse at center, #000 60%, transparent 86%);
+    opacity: 0.8;
+    pointer-events: none;
+  }
+  :root[data-room-theme] .room-theme-lobby-header > * {
+    position: relative;
+    z-index: 1;
+  }
+  :root[data-room-theme] .room-theme-art {
+    left: 8px;
+    right: auto;
+    bottom: 88px;
+    width: 180px;
+    height: 124px;
+    opacity: 0.76;
+  }
+}

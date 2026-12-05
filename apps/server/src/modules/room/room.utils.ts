@@ -18,6 +18,7 @@ import {
 } from '../game/experimental/experimental-game-selection.store.js';
 import { env } from '../../config/env.js';
 import { resolveReconnectWindowMs } from '../../config/test-timers.js';
+import { getRoomPreviewTheme } from './services/experimental-theme-preview.js';
 
 export const ROOM_CODE_LENGTH = 6;
 export const MAX_CODE_GENERATION_ATTEMPTS = 10;
@@ -63,6 +64,7 @@ export function isReconnectExpired(lastSeenAt: Date): boolean {
 
 export function mapRoomData(room: Room): RoomData {
   const gameSettings = sanitizeRoomGameSettings(room.gameSettings);
+  const previewTheme = getRoomPreviewTheme(room.gameSettings, room.hostPlayerId);
   setRoomGameSettingsCache(room.id, gameSettings);
   hydrateExperimentalGameSelection(room.id, room.gameSettings);
   return {
@@ -73,6 +75,7 @@ export function mapRoomData(room: Room): RoomData {
     hostPlayerId: room.hostPlayerId,
     createdAt: room.createdAt,
     playerCap: room.playerCap,
+    ...previewTheme,
     gameSettings,
     experimentalGameId: env.experimentalGamesEnabled
       ? (getExperimentalGameSelection(room.id)?.gameId ?? null)

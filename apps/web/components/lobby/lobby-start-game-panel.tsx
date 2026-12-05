@@ -43,6 +43,9 @@ export function LobbyStartGamePanel() {
   );
 
   const disabledReason = useMemo(() => {
+    if (room?.isThemePreview) {
+      return 'غرفة معاينة الثيم فقط';
+    }
     if (isWaitingForNextMatch) {
       return 'هناك مباراة جارية حاليًا';
     }
@@ -92,6 +95,7 @@ export function LobbyStartGamePanel() {
     isGameEnabled,
     isWaitingForNextMatch,
     room?.experimentalGameId,
+    room?.isThemePreview,
     selectedGameId,
     status,
     teamSnapshot,

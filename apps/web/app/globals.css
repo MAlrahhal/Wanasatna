@@ -3,6 +3,7 @@
 @import 'shadcn/tailwind.css';
 @import '../styles/design-tokens.css';
 @import '../styles/game-theme.css';
+@import '../styles/room-themes.css';
 
 @custom-variant dark (&:is(.dark *));
 

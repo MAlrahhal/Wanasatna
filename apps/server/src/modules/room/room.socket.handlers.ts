@@ -15,6 +15,8 @@ import {
   UPDATE_ROOM_GAME_SETTINGS_EVENT,
   UPDATE_PLAYER_AVATAR_EVENT,
   ROOM_GAME_SETTINGS_UPDATED_EVENT,
+  ROOM_THEME_UPDATED_EVENT,
+  SELECT_EXPERIMENTAL_THEME_PREVIEW_EVENT,
   type CreateRoomResponse,
   type ReconnectResponse,
   type RoomActionResponse,
@@ -40,12 +42,7 @@ import { announcePermanentPlayerRemoval } from './services/disconnected-player-e
 import { announceKickedPlayer, announceRoomClosed } from './room-socket-announce.js';
 import { endRoomByHost } from './services/end-room.service.js';
 import { applySocketDisconnectPresence } from './services/presence-disconnect.service.js';
-import {
-  kickPlayer,
-  lockRoom,
-  unlockRoom,
-  updateRoomGameSettings,
-} from './room.service.js';
+import { kickPlayer, lockRoom, unlockRoom, updateRoomGameSettings } from './room.service.js';
 import { roomMutationRuntime } from './room-mutation-runtime.js';
 import {
   bindNewIdentityOrAbandon,
@@ -63,8 +60,10 @@ import {
 } from './room.socket.utils.js';
 import { broadcastRoomPlayersSnapshot, getPlayerChannel, getRoomChannel } from './room.utils.js';
 import { setPlayerAvatarId } from './player-avatar.store.js';
+import { selectExperimentalThemePreview } from './services/select-experimental-theme-preview.service.js';
 import {
   validateCreateRoomPayload,
+  validateExperimentalThemePreviewPayload,
   validateJoinRoomPayload,
   validateUpdatePlayerAvatarPayload,
   validateUpdateRoomGameSettingsPayload,
@@ -442,6 +441,40 @@ export function registerUpdateRoomGameSettingsHandler(io: Server, socket: Socket
           io.to(getRoomChannel(roomId!)).emit(ROOM_GAME_SETTINGS_UPDATED_EVENT, response.data);
         }
 
+        sendResponse(callback, response);
+      } catch {
+        sendInternalError(callback);
+      }
+    },
+  );
+}
+
+export function registerExperimentalThemePreviewHandler(io: Server, socket: Socket): void {
+  socket.on(
+    SELECT_EXPERIMENTAL_THEME_PREVIEW_EVENT,
+    async (payload: unknown, callback?: (response: RoomActionResponse<unknown>) => void) => {
+      const contextError = getSocketContext(socket);
+      if (contextError) {
+        sendResponse(callback, contextError);
+        return;
+      }
+      const validation = validateExperimentalThemePreviewPayload(payload);
+      if (!validation.success) {
+        sendResponse(callback, validation);
+        return;
+      }
+      try {
+        const accountUser = await resolveSocketAccountUser(socket);
+        const response = await selectExperimentalThemePreview({
+          roomId: socket.data.roomId!,
+          playerId: socket.data.playerId!,
+          accountUserId: accountUser?.id ?? null,
+          accountRole: accountUser?.role ?? null,
+          themeId: validation.data.themeId,
+        });
+        if (response.success) {
+          io.to(getRoomChannel(response.data.roomId)).emit(ROOM_THEME_UPDATED_EVENT, response.data);
+        }
         sendResponse(callback, response);
       } catch {
         sendInternalError(callback);

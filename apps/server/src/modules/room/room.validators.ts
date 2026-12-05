@@ -2,6 +2,7 @@ import { z } from 'zod';
 import type { RoomActionResponse, RoomErrorCode } from '@wanasatna/shared';
 import {
   MAX_ROOM_CHAT_CONTENT_LENGTH,
+  ROOM_THEME_IDS,
   isPlayerAvatarId,
   playerNameContainsForbiddenChars,
   textContainsForbiddenChars,
@@ -67,6 +68,8 @@ const updateRoomGameSettingsSchema = z
   })
   .passthrough();
 
+const selectExperimentalThemePreviewSchema = z.object({ themeId: z.enum(ROOM_THEME_IDS) }).strict();
+
 export type CreateRoomInput = z.infer<typeof createRoomSchema>;
 export type JoinRoomInput = z.infer<typeof joinRoomSchema>;
 export type KickPlayerInput = z.infer<typeof kickPlayerSchema>;
@@ -128,7 +131,9 @@ export function validateSendRoomChatPayload(payload: unknown) {
   return validatePayload(sendRoomChatSchema, payload);
 }
 
-export function validateUpdateRoomGameSettingsPayload(payload: unknown):
+export function validateUpdateRoomGameSettingsPayload(
+  payload: unknown,
+):
   | { success: true; data: { gameId: string; settings: Record<string, unknown> } }
   | ValidationFailure {
   const result = updateRoomGameSettingsSchema.safeParse(payload ?? {});
@@ -144,6 +149,10 @@ export function validateUpdateRoomGameSettingsPayload(payload: unknown):
       settings: { ...rest, ...(settings ?? {}) },
     },
   };
+}
+
+export function validateExperimentalThemePreviewPayload(payload: unknown) {
+  return validatePayload(selectExperimentalThemePreviewSchema, payload);
 }
 
 export function invalidContextError(message: string): RoomActionResponse<never> {

@@ -21,6 +21,7 @@ import {
 } from '../match/match-history.service.js';
 import { clearAnswerLogContext } from './runtime/answer-attempt-log.js';
 import { hydrateRoomGameSettings } from '../room/room-game-settings.store.js';
+import { getRoomPreviewTheme } from '../room/services/experimental-theme-preview.js';
 import {
   isRetryableTransactionError,
   lockRoomRow,
@@ -420,7 +421,7 @@ export async function initGameShell(
 
         const room = await tx.room.findUnique({
           where: { id: roomId },
-          select: { hostPlayerId: true },
+          select: { hostPlayerId: true, gameSettings: true },
         });
 
         if (!room) {
@@ -429,6 +430,10 @@ export async function initGameShell(
 
         if (room.hostPlayerId !== playerId) {
           return gameServiceError('NOT_HOST', 'Only the host can perform this action.');
+        }
+
+        if (getRoomPreviewTheme(room.gameSettings, room.hostPlayerId).isThemePreview) {
+          return gameServiceError('FORBIDDEN', 'Theme preview rooms stay in the lobby.');
         }
 
         if (payload.gameId && isRegisteredExperimentalGameId(payload.gameId)) {

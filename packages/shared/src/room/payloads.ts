@@ -1,6 +1,7 @@
 import type { RoomGameSettings } from '../game/admin-settings.js';
 import type { RoomPlayerData } from './player.js';
 import type { PlayerAvatarId } from './avatar.js';
+import type { RoomThemeId } from '../premium/room-themes.js';
 
 export type CreateRoomPayload = {
   playerName: string;
@@ -30,6 +31,14 @@ export type HostChangedPayload = {
   roomId: string;
   hostPlayerId: string;
   hostPlayerName: string;
+  themeId?: RoomThemeId;
+  isThemePreview?: boolean;
+};
+
+export type RoomThemeUpdatedPayload = {
+  roomId: string;
+  themeId: RoomThemeId;
+  isThemePreview: boolean;
 };
 
 export type RoomUpdatedPayload = {

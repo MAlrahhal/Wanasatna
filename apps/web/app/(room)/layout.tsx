@@ -7,6 +7,7 @@ import { SystemStatus } from '@/components/ui/system-status';
 import { GameAudioSession } from '@/components/game/game-audio-session';
 import { SYSTEM_COPY } from '@/lib/ui/system-copy';
 import { MarathonProvider } from '@/contexts/marathon-context';
+import { RoomThemeSurface } from '@/components/room/room-theme-surface';
 
 function RoomRouteFallback() {
   return (
@@ -20,12 +21,14 @@ export default function RoomLayout({ children }: { children: ReactNode }) {
   return (
     <Suspense fallback={<RoomRouteFallback />}>
       <RoomProvider>
-        <MarathonProvider>
-          <RoomChatProvider>
-            <GameAudioSession />
-            {children}
-          </RoomChatProvider>
-        </MarathonProvider>
+        <RoomThemeSurface>
+          <MarathonProvider>
+            <RoomChatProvider>
+              <GameAudioSession />
+              {children}
+            </RoomChatProvider>
+          </MarathonProvider>
+        </RoomThemeSurface>
       </RoomProvider>
     </Suspense>
   );

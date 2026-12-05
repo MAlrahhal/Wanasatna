@@ -5,6 +5,7 @@ import {
   ensureDurableRoomHistoryForLiveRoom,
   recordRoomHostTransfer,
 } from './room-history-write.service.js';
+import { removeExperimentalThemePreview } from './experimental-theme-preview.js';
 import { isRetryableTransactionError, lockRoomRow, ROOM_TX_RETRY_LIMIT } from './room-tx.js';
 
 type HostLookupDb = {
@@ -51,9 +52,16 @@ async function assignHostInLockedTx(
   }
 
   const assignedAt = new Date();
+  const previous = await tx.room.findUnique({
+    where: { id: roomId },
+    select: { gameSettings: true },
+  });
   const room = await tx.room.update({
     where: { id: roomId },
-    data: { hostPlayerId: nextHost.id },
+    data: {
+      hostPlayerId: nextHost.id,
+      gameSettings: removeExperimentalThemePreview(previous?.gameSettings),
+    },
   });
   await recordRoomHostTransfer(tx, {
     historyId,
@@ -66,6 +74,8 @@ async function assignHostInLockedTx(
     roomId: room.id,
     hostPlayerId: nextHost.id,
     hostPlayerName: nextHost.name,
+    themeId: 'default',
+    isThemePreview: false,
   };
 }
 

@@ -18,6 +18,8 @@ export const ROOM_CLOSED_EVENT = 'room-closed' as const;
 
 export const UPDATE_ROOM_GAME_SETTINGS_EVENT = 'update-room-game-settings' as const;
 export const ROOM_GAME_SETTINGS_UPDATED_EVENT = 'room-game-settings-updated' as const;
+export const SELECT_EXPERIMENTAL_THEME_PREVIEW_EVENT = 'select-experimental-theme-preview' as const;
+export const ROOM_THEME_UPDATED_EVENT = 'room-theme-updated' as const;
 
 export const ROOM_CHAT_SEND_EVENT = 'room-chat-send' as const;
 export const ROOM_CHAT_MESSAGE_EVENT = 'room-chat-message' as const;

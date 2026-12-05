@@ -8,6 +8,7 @@ import {
   HOST_CHANGED_EVENT,
   ROOM_UPDATED_EVENT,
   ROOM_GAME_SETTINGS_UPDATED_EVENT,
+  ROOM_THEME_UPDATED_EVENT,
   EXPERIMENTAL_GAME_SELECTED_EVENT,
   PLAYER_KICKED_EVENT,
   ROOM_CLOSED_EVENT,
@@ -20,15 +21,16 @@ import {
   type RoomSessionData,
   type RoomUpdatedPayload,
   type RoomGameSettingsUpdatedPayload,
+  type RoomThemeUpdatedPayload,
   type ExperimentalGameSelectedPayload,
 } from '@wanasatna/shared';
 import { getRoomErrorMessage } from '@/lib/room/error-messages';
-import { disconnectRoomSocket, getRoomSocket, waitForRoomSocketConnection } from '@/lib/room/socket';
 import {
-  ensureManagerInstanceId,
-  getRuntimeId,
-  recordContinuity,
-} from '@/lib/room-v2/continuity';
+  disconnectRoomSocket,
+  getRoomSocket,
+  waitForRoomSocketConnection,
+} from '@/lib/room/socket';
+import { ensureManagerInstanceId, getRuntimeId, recordContinuity } from '@/lib/room-v2/continuity';
 import { roomV2Diag } from '@/lib/room-v2/diagnostics';
 import { emitRoomAck } from '@/lib/room-v2/emit';
 import {
@@ -46,11 +48,7 @@ import {
   removeReconnectClaimForSession,
   findUniqueReconnectClaim,
 } from '@/lib/room-v2/reconnect-claims';
-import type {
-  ActiveRoomSession,
-  RoomLifecycleStatus,
-  RoomV2Result,
-} from '@/lib/room-v2/types';
+import type { ActiveRoomSession, RoomLifecycleStatus, RoomV2Result } from '@/lib/room-v2/types';
 
 function canonicalizeRoomCode(raw: string): string {
   return raw.replace(/\D/g, '');
@@ -98,6 +96,8 @@ function normalizeRoom(room: RoomData): RoomData {
   return {
     ...room,
     gameSettings: room.gameSettings ?? null,
+    themeId: room.themeId ?? 'default',
+    isThemePreview: room.isThemePreview ?? false,
     createdAt:
       typeof room.createdAt === 'string' || room.createdAt instanceof Date
         ? room.createdAt
@@ -366,7 +366,12 @@ class RoomSessionManager {
       if (this.snapshot.room) {
         this.snapshot = {
           ...this.snapshot,
-          room: { ...this.snapshot.room, hostPlayerId: payload.hostPlayerId },
+          room: {
+            ...this.snapshot.room,
+            hostPlayerId: payload.hostPlayerId,
+            themeId: payload.themeId ?? 'default',
+            isThemePreview: payload.isThemePreview ?? false,
+          },
           player: this.snapshot.player
             ? {
                 ...this.snapshot.player,
@@ -406,20 +411,30 @@ class RoomSessionManager {
       this.notify();
     });
 
-    socket.on(
-      EXPERIMENTAL_GAME_SELECTED_EVENT,
-      (payload: ExperimentalGameSelectedPayload) => {
-        if (!this.session || payload.roomId !== this.session.roomId || !this.snapshot.room) {
-          return;
-        }
+    socket.on(ROOM_THEME_UPDATED_EVENT, (payload: RoomThemeUpdatedPayload) => {
+      if (!this.session || payload.roomId !== this.session.roomId || !this.snapshot.room) return;
+      this.snapshot = {
+        ...this.snapshot,
+        room: {
+          ...this.snapshot.room,
+          themeId: payload.themeId,
+          isThemePreview: payload.isThemePreview,
+        },
+      };
+      this.notify();
+    });
 
-        this.snapshot = {
-          ...this.snapshot,
-          room: { ...this.snapshot.room, experimentalGameId: payload.gameId },
-        };
-        this.notify();
-      },
-    );
+    socket.on(EXPERIMENTAL_GAME_SELECTED_EVENT, (payload: ExperimentalGameSelectedPayload) => {
+      if (!this.session || payload.roomId !== this.session.roomId || !this.snapshot.room) {
+        return;
+      }
+
+      this.snapshot = {
+        ...this.snapshot,
+        room: { ...this.snapshot.room, experimentalGameId: payload.gameId },
+      };
+      this.notify();
+    });
 
     socket.on(PLAYER_KICKED_EVENT, (payload: PlayerKickedPayload) => {
       if (!this.session || payload.roomId !== this.session.roomId) {

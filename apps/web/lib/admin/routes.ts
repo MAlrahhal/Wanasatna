@@ -8,6 +8,7 @@ export const ADMIN_ROUTES = {
   users: '/admin/users',
   games: '/admin/games',
   experimentalGames: '/admin/experimental-games',
+  experimentalThemes: '/admin/experimental-themes',
   history: '/admin/history',
   auditLogs: '/admin/audit-logs',
   feedback: '/admin/feedback',
@@ -53,6 +54,12 @@ export const ADMIN_NAV_ITEMS = [
     id: 'experimentalGames',
     label: 'الألعاب التجريبية',
     href: ADMIN_ROUTES.experimentalGames,
+    placeholder: false,
+  },
+  {
+    id: 'experimentalThemes',
+    label: 'الثيمات التجريبية',
+    href: ADMIN_ROUTES.experimentalThemes,
     placeholder: false,
   },
 ] as const;
