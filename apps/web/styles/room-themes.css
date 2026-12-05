@@ -86,6 +86,7 @@
     radial-gradient(circle at 92% 23%, #efc88e35 0 1px, transparent 2px),
     radial-gradient(ellipse at 2% 100%, #d6a46c20, transparent 42%);
   --room-art: url('/room-themes/night-majlis.webp');
+  --room-details: url('/room-themes/details/night-majlis.svg');
 }
 :root[data-room-theme='arcade'] {
   --room-bg: #201b2a;
@@ -105,6 +106,7 @@
     repeating-linear-gradient(0deg, transparent 0 47px, #e5777e0b 48px 50px),
     radial-gradient(ellipse at 0% 100%, #e5777e1d, transparent 38%);
   --room-art: url('/room-themes/arcade.webp');
+  --room-details: url('/room-themes/details/arcade.svg');
 }
 :root[data-room-theme='space'] {
   --room-bg: #0c1b3c;
@@ -124,6 +126,7 @@
     radial-gradient(circle at 82% 63%, #bad9f337 0 1px, transparent 2px),
     radial-gradient(circle at 94% 12%, #bad9f32d 0 2px, transparent 3px);
   --room-art: url('/room-themes/space.webp');
+  --room-details: url('/room-themes/details/space.svg');
 }
 :root[data-room-theme='infinity'] {
   --room-bg: #e9f2fb;
@@ -142,6 +145,7 @@
     radial-gradient(ellipse at 12% 93%, #96bce639, transparent 45%),
     radial-gradient(ellipse at 96% 0%, #b7d1ed30, transparent 35%);
   --room-art: url('/room-themes/infinity.webp');
+  --room-details: url('/room-themes/details/infinity.svg');
 }
 :root[data-room-theme='still-water'] {
   --room-bg: #dce9ea;
@@ -160,6 +164,7 @@
     radial-gradient(ellipse at 32% 96%, #76b8bd32, transparent 46%),
     radial-gradient(ellipse at 98% 4%, #76b8bd22, transparent 34%);
   --room-art: url('/room-themes/still-water.webp');
+  --room-details: url('/room-themes/details/still-water.svg');
 }
 :root[data-room-theme='pink-world'] {
   --room-bg: #fff0f1;
@@ -178,6 +183,7 @@
     radial-gradient(circle at 14% 86%, #d695ab2c, transparent 32%),
     radial-gradient(circle at 95% 10%, #e6adbf23, transparent 28%);
   --room-art: url('/room-themes/pink-world.webp');
+  --room-details: url('/room-themes/details/pink-world.svg');
 }
 :root[data-room-theme='cat-cafe'] {
   --room-bg: #f4e8da;
@@ -196,6 +202,7 @@
     radial-gradient(ellipse at 11% 90%, #bd947436, transparent 39%),
     radial-gradient(circle at 92% 8%, #bd947426, transparent 28%);
   --room-art: url('/room-themes/cat-cafe.webp');
+  --room-details: url('/room-themes/details/cat-cafe.svg');
 }
 :root[data-room-theme='enchanted-forest'] {
   --room-bg: #dfebda;
@@ -214,6 +221,7 @@
     radial-gradient(ellipse at 10% 88%, #8db18435, transparent 40%),
     radial-gradient(ellipse at 96% 2%, #92b28928, transparent 31%);
   --room-art: url('/room-themes/enchanted-forest.webp');
+  --room-details: url('/room-themes/details/enchanted-forest.svg');
 }
 :root[data-room-theme='dream-cloud'] {
   --room-bg: #e8eafb;
@@ -232,6 +240,7 @@
     radial-gradient(ellipse at 12% 90%, #aeb5e83a, transparent 45%),
     radial-gradient(ellipse at 96% 8%, #c6c9ee34, transparent 33%);
   --room-art: url('/room-themes/dream-cloud.webp');
+  --room-details: url('/room-themes/details/dream-cloud.svg');
 }
 :root[data-room-theme='friendly-ghost-palace'] {
   --room-bg: #e7e0ef;
@@ -250,13 +259,24 @@
     radial-gradient(ellipse at 10% 91%, #ae8cc83a, transparent 42%),
     radial-gradient(ellipse at 96% 8%, #c9b2db2d, transparent 30%);
   --room-art: url('/room-themes/friendly-ghost-palace.webp');
+  --room-details: url('/room-themes/details/friendly-ghost-palace.svg');
 }
 
 :root[data-room-theme] .room-theme-surface {
   background-color: var(--room-bg);
   background-image: var(--room-detail);
+  background-attachment: fixed;
   isolation: isolate;
   position: relative;
+}
+:root[data-room-theme] .room-theme-surface::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--room-details) center top / 320px 320px repeat;
+  opacity: 0.45;
+  pointer-events: none;
 }
 :root[data-room-theme] .font-game {
   --wanas-game-primary-shadow: rgb(17 29 55 / 0.11);
@@ -297,6 +317,10 @@
   opacity: 0.94;
 }
 @media (max-width: 767px) {
+  :root[data-room-theme] .room-theme-surface::before {
+    background-size: 240px 240px;
+    opacity: 0.32;
+  }
   :root[data-room-theme] .room-theme-lobby-header::after {
     content: '';
     position: absolute;
