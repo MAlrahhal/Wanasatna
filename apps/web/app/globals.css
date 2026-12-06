@@ -5,6 +5,7 @@
 @import '../styles/game-theme.css';
 @import '../styles/room-themes.css';
 @import '../styles/cat-cafe-environment.css';
+@import '../styles/enchanted-forest-environment.css';
 
 @custom-variant dark (&:is(.dark *));
 

@@ -1,0 +1,228 @@
+/* Forest scenery is document-anchored and limited to the selected room theme. */
+:root[data-room-theme='enchanted-forest'] {
+  --room-bg: #d8e4ce;
+  --room-chrome: #d3e0c4;
+  --room-panel: #fff9e9;
+  --room-panel-alt: #e7edda;
+  --room-border: #a5b892;
+  --room-text: #27412e;
+  --room-secondary-text: #45634b;
+  --room-muted: #60765f;
+  --room-accent: #3e713e;
+  --room-accent-hover: #315e33;
+  --room-header: #315d38;
+}
+:root[data-room-theme='enchanted-forest'] .room-theme-surface {
+  overflow-x: clip;
+  background-attachment: scroll;
+  background-image:
+    linear-gradient(180deg, transparent 0 65%, #a3b580 100%),
+    url('/room-themes/environment/enchanted-forest-left-v2.webp'),
+    url('/room-themes/environment/enchanted-forest-right-v2.webp'),
+    url('/room-themes/environment/enchanted-forest-depth-v2.webp'),
+    url('/room-themes/accents/forest-lantern.png'),
+    url('/room-themes/accents/forest-mushrooms.png'), url('/room-themes/accents/forest-leaf.png'),
+    url('/room-themes/environment/enchanted-forest-frieze.svg'),
+    url('/room-themes/environment/enchanted-forest-margin-left.svg'),
+    url('/room-themes/environment/enchanted-forest-margin-right.svg'),
+    url('/room-themes/environment/enchanted-forest-motifs.svg'),
+    linear-gradient(180deg, #a3b580 0 1201px, #d7e5cf 1600px, #d8e4ce 100%);
+  background-size:
+    100% clamp(1001px, 62.56vw, 1201px),
+    clamp(290px, 22vw, 440px) auto,
+    clamp(290px, 22vw, 440px) auto,
+    max(1600px, 100%) auto,
+    68px auto,
+    72px auto,
+    56px auto,
+    100% 150px,
+    clamp(125px, 11vw, 210px) auto,
+    clamp(125px, 11vw, 210px) auto,
+    640px 520px,
+    auto;
+  background-position:
+    center top,
+    left top 74px,
+    right top 74px,
+    center top,
+    right 4vw top 980px,
+    left 3vw top 1110px,
+    right 9vw top 1400px,
+    center top,
+    left top 120px,
+    right top 120px,
+    left top,
+    center;
+  background-repeat:
+    no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat,
+    repeat-y, repeat-y, repeat, no-repeat;
+}
+:root[data-room-theme='enchanted-forest'] .room-theme-surface::before {
+  display: none;
+}
+:root[data-room-theme='enchanted-forest'] header.bg-wanas-navbar {
+  background: linear-gradient(180deg, #315638, #254b30);
+  box-shadow: inset 0 -3px 0 #91a56d;
+}
+:root[data-room-theme='enchanted-forest'] .room-theme-refined-header {
+  background:
+    linear-gradient(90deg, #ffffff10 1px, transparent 1px),
+    linear-gradient(105deg, #315d38, #274d31 65%, #335a39);
+  background-size:
+    54px 100%,
+    auto;
+  border-color: #91aa71;
+  box-shadow: 0 5px 13px #233d242d;
+}
+:root[data-room-theme='enchanted-forest'] .room-theme-refined-header::before {
+  content: '';
+  position: absolute;
+  inset-inline: 22px;
+  bottom: 0;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #bbce87, transparent);
+  opacity: 0.65;
+  pointer-events: none;
+}
+:root[data-room-theme='enchanted-forest'] .room-theme-cafe-code {
+  background: linear-gradient(145deg, #274a30, #3b6440);
+  border-color: #93aa74;
+  box-shadow: inset 0 1px 0 #fff9e54d;
+}
+:root[data-room-theme='enchanted-forest'] .room-theme-cafe-action {
+  background-color: #3b6440;
+  border-color: #8da876;
+  box-shadow: inset 0 1px 0 #fff9e53d;
+}
+:root[data-room-theme='enchanted-forest'] .room-theme-cafe-action:hover {
+  background-color: #4b7650;
+  border-color: #c1d297;
+}
+:root[data-room-theme='enchanted-forest']
+  :is(.room-theme-game-selector, .room-theme-players-panel, .room-theme-chat-panel) {
+  border-color: #9daf83;
+  box-shadow:
+    0 3px 8px #2f4c2630,
+    inset 0 0 0 1px #fff9e8;
+}
+:root[data-room-theme='enchanted-forest']
+  :is(.room-theme-game-selector, .room-theme-players-panel, .room-theme-chat-panel)
+  > div:first-child {
+  position: relative;
+  border-bottom-color: #abc393;
+  background-image:
+    radial-gradient(circle at 9px 10px, #648d4b15 0 1px, transparent 2px),
+    linear-gradient(180deg, #fffbed, #ebf0da);
+  background-size:
+    70px 65px,
+    auto;
+  box-shadow: inset 0 2px 0 #a6c18c54;
+}
+:root[data-room-theme='enchanted-forest']
+  :is(.room-theme-game-selector, .room-theme-players-panel, .room-theme-chat-panel)
+  > div:first-child::before {
+  content: '';
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  width: 30px;
+  height: 30px;
+  transform: translateY(-50%);
+  background: url('/room-themes/accents/forest-leaf.png') center / contain no-repeat;
+  opacity: 0.68;
+  pointer-events: none;
+}
+:root[data-room-theme='enchanted-forest'] .room-theme-game-selector .grid > * {
+  border-color: #a9bf91;
+  background-image:
+    radial-gradient(circle at 12px 13px, #8aac6e16 0 2px, transparent 3px),
+    repeating-linear-gradient(0deg, transparent 0 26px, #7994670e 26px 27px),
+    linear-gradient(145deg, #fffefa66, transparent 65%);
+  background-size:
+    85px 72px,
+    auto,
+    auto;
+  box-shadow:
+    inset 0 0 0 2px #fffbea77,
+    0 2px 5px #35512a1f;
+}
+:root[data-room-theme='enchanted-forest'] .room-theme-players-anchor,
+:root[data-room-theme='enchanted-forest'] .room-theme-game-chat-anchor {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  position: relative;
+}
+:root[data-room-theme='enchanted-forest'] .room-theme-lobby-art,
+:root[data-room-theme='enchanted-forest'] .room-theme-game-art {
+  position: absolute;
+  top: calc(100% + 16px);
+  right: 0;
+  width: 260px;
+  height: 205px;
+  display: block;
+  background: var(--room-art) right top / contain no-repeat;
+  pointer-events: none;
+}
+@media (min-width: 1600px) {
+  :root[data-room-theme='enchanted-forest'] .room-theme-lobby-art,
+  :root[data-room-theme='enchanted-forest'] .room-theme-game-art {
+    right: -155px;
+    width: 380px;
+    height: 275px;
+  }
+}
+@media (max-width: 1279px) {
+  :root[data-room-theme='enchanted-forest'] .room-theme-lobby-art,
+  :root[data-room-theme='enchanted-forest'] .room-theme-game-art {
+    display: none;
+  }
+}
+@media (max-width: 1023px) {
+  :root[data-room-theme='enchanted-forest'] .room-theme-cafe-menu {
+    background: #315638;
+    border-color: #91aa71;
+    box-shadow: 0 9px 20px #203c2c40;
+  }
+}
+@media (max-width: 767px) {
+  :root[data-room-theme='enchanted-forest'] .room-theme-refined-header::after {
+    content: '';
+    position: absolute;
+    left: 112px;
+    bottom: 7px;
+    width: 100px;
+    height: 83px;
+    background: var(--room-art) center / contain no-repeat;
+    opacity: 0.9;
+    pointer-events: none;
+  }
+  :root[data-room-theme='enchanted-forest'] .room-theme-refined-header > * {
+    position: relative;
+    z-index: 1;
+  }
+  :root[data-room-theme='enchanted-forest'] .room-theme-surface {
+    background-image:
+      linear-gradient(180deg, transparent 0 50%, #b0c49c 100%),
+      url('/room-themes/environment/enchanted-forest-depth-v2.webp'),
+      url('/room-themes/accents/forest-leaf.png'), url('/room-themes/accents/forest-mushrooms.png'),
+      url('/room-themes/environment/enchanted-forest-motifs.svg'),
+      linear-gradient(180deg, #b0c49c 0 688px, #d8e4ce 1050px);
+    background-size:
+      100% 688px,
+      850px auto,
+      46px auto,
+      44px auto,
+      285px 250px,
+      auto;
+    background-position:
+      center top,
+      center top 155px,
+      left -12px top 330px,
+      right -13px top 760px,
+      left top,
+      center;
+    background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat, no-repeat;
+  }
+}
