@@ -7,7 +7,8 @@ import { useRoom } from '@/contexts/room-context';
 export function RoomThemeSurface({ children }: { children: ReactNode }) {
   const { room } = useRoom();
   const themeId = sanitizeRoomThemeId(room?.themeId ?? DEFAULT_ROOM_THEME_ID);
-  const hasDocumentArt = themeId === 'cat-cafe' || themeId === 'enchanted-forest';
+  const hasDocumentArt =
+    themeId === 'cat-cafe' || themeId === 'enchanted-forest' || themeId === 'dream-cloud';
 
   useLayoutEffect(() => {
     const root = document.documentElement;

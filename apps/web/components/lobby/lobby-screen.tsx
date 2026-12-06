@@ -322,7 +322,7 @@ export function LobbyScreen() {
             mobileSection !== 'players' && 'hidden xl:flex',
           )}
         >
-          <div className="room-theme-players-anchor">
+          <div className="room-theme-players-anchor room-theme-dream-players-anchor">
             <PlayersPanel
               players={players}
               currentPlayerId={player?.id}
@@ -335,6 +335,7 @@ export function LobbyScreen() {
             />
             <AdPlacement placement="lobby-players-rectangle" className="hidden xl:block" />
             <span className="room-theme-lobby-art" aria-hidden="true" />
+            <span className="room-theme-dream-mascot" aria-hidden="true" />
           </div>
         </div>
       </div>

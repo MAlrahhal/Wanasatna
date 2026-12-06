@@ -27,7 +27,7 @@ export function LobbyPanel({
   return (
     <section
       className={cn(
-        'flex flex-col overflow-hidden rounded-xl border border-wanas-border bg-wanas-surface shadow-[var(--wanas-shadow-panel)]',
+        'room-theme-dream-panel flex flex-col overflow-hidden rounded-xl border border-wanas-border bg-wanas-surface shadow-[var(--wanas-shadow-panel)]',
         isGame && 'wanas-game-card',
         className,
       )}

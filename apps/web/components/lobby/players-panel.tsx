@@ -50,7 +50,7 @@ export function PlayersPanel({
           {players.length} / {playerCap}
         </span>
       }
-      className="room-theme-players-panel h-fit max-h-[min(70vh,720px)] xl:max-h-[calc(100vh-220px)]"
+      className="room-theme-players-panel room-theme-dream-players-panel h-fit max-h-[min(70vh,720px)] xl:max-h-[calc(100vh-220px)]"
       bodyClassName="min-h-0 gap-2 p-2.5 sm:p-4"
     >
       <div className="flex max-h-[min(58vh,600px)] flex-col gap-2 overflow-y-auto overscroll-contain xl:max-h-[min(70vh,640px)]">

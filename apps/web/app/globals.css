@@ -6,6 +6,7 @@
 @import '../styles/room-themes.css';
 @import '../styles/cat-cafe-environment.css';
 @import '../styles/enchanted-forest-environment.css';
+@import '../styles/dream-cloud-environment.css';
 
 @custom-variant dark (&:is(.dark *));
 
