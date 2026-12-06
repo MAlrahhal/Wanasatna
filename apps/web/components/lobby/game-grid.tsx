@@ -23,6 +23,7 @@ export function GameGrid({
   return (
     <LobbyPanel
       title="اختيار اللعبة"
+      className="room-theme-game-selector"
       description={
         canSelect
           ? 'اختر لعبة لعرض إعداداتها وبدء الوناسة.'

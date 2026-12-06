@@ -1,0 +1,240 @@
+/* Cat Café ambience is scoped to the room and never changes gameplay colors. */
+:root[data-room-theme='cat-cafe'] {
+  --room-bg: #f3e5d3;
+  --room-chrome: #e7cfb3;
+  --room-panel: #fff8ec;
+  --room-panel-alt: #f2ddc4;
+  --room-border: #cda987;
+  --room-text: #462b1d;
+  --room-secondary-text: #684631;
+  --room-muted: #7b5b45;
+  --room-accent: #874b30;
+  --room-accent-hover: #6e3d29;
+  --room-header: #613a29;
+}
+:root[data-room-theme='cat-cafe'] .room-theme-surface {
+  overflow-x: clip;
+  background-attachment: scroll;
+  background-image:
+    url('/room-themes/environment/cat-cafe-awning-v2.webp'),
+    url('/room-themes/environment/cat-cafe-edge.webp'),
+    url('/room-themes/environment/cat-cafe-shelves-v2.webp'),
+    url('/room-themes/accents/cat-paws.png'), url('/room-themes/accents/cat-plant.png'),
+    url('/room-themes/accents/cat-coffee.png'), url('/room-themes/environment/cat-cafe-floor.svg'),
+    url('/room-themes/environment/cat-cafe-motifs.svg'),
+    radial-gradient(ellipse at 94% 32%, #dbc0a371, transparent 31%),
+    linear-gradient(180deg, #f7ead8, #f3e2cd 58%, #ecd4ba);
+  background-size:
+    100% auto,
+    clamp(260px, 19vw, 360px) auto,
+    clamp(220px, 16vw, 290px) auto,
+    70px auto,
+    66px auto,
+    64px auto,
+    100% 175px,
+    560px 440px,
+    auto,
+    auto;
+  background-position:
+    center top,
+    left top 80px,
+    right top 94px,
+    right 11vw top 880px,
+    right 4vw top 1190px,
+    left 12vw top 1260px,
+    center top 825px,
+    left top,
+    center,
+    center;
+  background-repeat:
+    no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat, no-repeat,
+    no-repeat;
+}
+:root[data-room-theme='cat-cafe'] .room-theme-surface::before {
+  display: none;
+}
+:root[data-room-theme='cat-cafe'] header.bg-wanas-navbar {
+  background: linear-gradient(180deg, #6d432f, #543121);
+  box-shadow: inset 0 -3px 0 #a9764b;
+}
+:root[data-room-theme='cat-cafe'] .room-theme-refined-header {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 48px, #e9bb8e08 49px 50px),
+    linear-gradient(105deg, #69412d, #573423 65%, #68412d);
+  border-color: #bc8d62;
+  box-shadow: 0 6px 15px #4d2d231f;
+}
+:root[data-room-theme='cat-cafe'] .room-theme-refined-header::before {
+  content: '';
+  position: absolute;
+  inset-inline: 20px;
+  bottom: 0;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #a87554, transparent);
+  opacity: 0.55;
+  pointer-events: none;
+}
+:root[data-room-theme='cat-cafe'] .room-theme-cafe-code {
+  background: linear-gradient(145deg, #533324, #704732);
+  border-color: #b7865f;
+  box-shadow: inset 0 1px 0 #f8d4aa30;
+}
+:root[data-room-theme='cat-cafe'] .room-theme-cafe-action {
+  background-color: #684331;
+  border-color: #a97a56;
+  box-shadow: inset 0 1px 0 #fff6e921;
+}
+:root[data-room-theme='cat-cafe'] .room-theme-cafe-action:hover {
+  background-color: #7a523c;
+  border-color: #d0a273;
+}
+:root[data-room-theme='cat-cafe']
+  :is(.room-theme-game-selector, .room-theme-players-panel, .room-theme-chat-panel) {
+  border-color: #cba782;
+  box-shadow:
+    0 3px 7px #65432b18,
+    inset 0 0 0 1px #fff9ec;
+}
+:root[data-room-theme='cat-cafe']
+  :is(.room-theme-game-selector, .room-theme-players-panel, .room-theme-chat-panel)
+  > div:first-child {
+  position: relative;
+  border-bottom-color: #cba782;
+  box-shadow: inset 0 2px 0 #a8755438;
+  background-image:
+    linear-gradient(90deg, #a8744e10 1px, transparent 1px),
+    linear-gradient(#a8744e10 1px, transparent 1px), linear-gradient(180deg, #fff9ef, #f8e9d5);
+  background-size:
+    22px 22px,
+    22px 22px,
+    auto;
+}
+:root[data-room-theme='cat-cafe']
+  :is(.room-theme-game-selector, .room-theme-players-panel, .room-theme-chat-panel)
+  > div:first-child::before {
+  content: '';
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  width: 28px;
+  height: 28px;
+  transform: translateY(-50%);
+  background: url('/room-themes/accents/cat-paws.png') center / contain no-repeat;
+  opacity: 0.48;
+  pointer-events: none;
+}
+:root[data-room-theme='cat-cafe'] .room-theme-game-selector .grid > * {
+  border-color: #cba782;
+  background-image:
+    repeating-linear-gradient(0deg, transparent 0 25px, #a77b5911 25px 26px),
+    radial-gradient(circle at 9px 10px, #a8755412 0 1px, transparent 2px),
+    linear-gradient(150deg, #fff9ec29, transparent 60%);
+  background-size:
+    auto,
+    70px 65px,
+    auto;
+  box-shadow:
+    inset 0 0 0 2px #fff8e96b,
+    0 2px 5px #65432b14;
+}
+.room-theme-players-anchor,
+.room-theme-game-chat-anchor {
+  display: contents;
+}
+.room-theme-lobby-art,
+.room-theme-game-art {
+  display: none;
+}
+:root[data-room-theme='cat-cafe'] .room-theme-players-anchor,
+:root[data-room-theme='cat-cafe'] .room-theme-game-chat-anchor {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  position: relative;
+}
+:root[data-room-theme='cat-cafe'] .room-theme-lobby-art,
+:root[data-room-theme='cat-cafe'] .room-theme-game-art {
+  position: absolute;
+  top: calc(100% + 16px);
+  right: 0;
+  width: 260px;
+  height: 205px;
+  display: block;
+  background: var(--room-art) right top / contain no-repeat;
+  pointer-events: none;
+}
+@media (min-width: 1600px) {
+  :root[data-room-theme='cat-cafe'] .room-theme-lobby-art,
+  :root[data-room-theme='cat-cafe'] .room-theme-game-art {
+    right: -155px;
+    width: 380px;
+    height: 275px;
+  }
+}
+@media (max-width: 1279px) {
+  :root[data-room-theme='cat-cafe'] .room-theme-lobby-art,
+  :root[data-room-theme='cat-cafe'] .room-theme-game-art {
+    display: none;
+  }
+}
+@media (max-width: 1023px) {
+  :root[data-room-theme='cat-cafe'] .room-theme-cafe-menu {
+    background: #583727;
+    border-color: #b48964;
+    box-shadow: 0 9px 20px #3e261c38;
+  }
+}
+@media (max-width: 767px) {
+  :root[data-room-theme='cat-cafe'] .room-theme-refined-header::after {
+    content: '';
+    position: absolute;
+    left: 116px;
+    bottom: 8px;
+    width: 80px;
+    height: 68px;
+    background: var(--room-art) center / contain no-repeat;
+    opacity: 0.72;
+    pointer-events: none;
+  }
+  :root[data-room-theme='cat-cafe'] .room-theme-refined-header > * {
+    position: relative;
+    z-index: 1;
+  }
+  :root[data-room-theme='cat-cafe'] .room-theme-surface {
+    background-image:
+      url('/room-themes/environment/cat-cafe-awning-v2.webp'),
+      url('/room-themes/accents/cat-paws.png'), url('/room-themes/accents/cat-plant.png'),
+      url('/room-themes/accents/cat-coffee.png'),
+      url('/room-themes/environment/cat-cafe-floor.svg'),
+      url('/room-themes/environment/cat-cafe-motifs.svg'),
+      linear-gradient(180deg, #f7ead8, #f3e2cd 58%, #ecd4ba);
+    background-size:
+      640px auto,
+      38px auto,
+      54px auto,
+      42px auto,
+      100% 110px,
+      290px 250px,
+      auto;
+    background-position:
+      center top 156px,
+      left -10px top 235px,
+      right -14px top 520px,
+      left -16px top 735px,
+      center bottom,
+      left top,
+      center;
+    background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat, no-repeat;
+  }
+}
+@media (min-width: 380px) and (max-width: 767px) {
+  :root[data-room-theme='cat-cafe'] .room-theme-refined-header::after {
+    left: 122px;
+    bottom: 5px;
+    width: 100px;
+    height: 80px;
+    background-size: contain;
+    opacity: 0.86;
+  }
+}

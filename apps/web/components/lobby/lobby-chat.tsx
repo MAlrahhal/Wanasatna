@@ -15,7 +15,7 @@ export function LobbyChat({ className, mobileSheetOpen = false }: LobbyChatProps
     <LobbyPanel
       title={SYSTEM_COPY.chatTitle}
       className={cn(
-        'flex min-h-0 flex-col xl:h-[400px]',
+        'room-theme-chat-panel flex min-h-0 flex-col xl:h-[400px]',
         mobileSheetOpen ? 'h-full flex-1' : 'h-[min(360px,calc(55dvh-5rem))]',
         className,
       )}

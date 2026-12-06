@@ -322,17 +322,20 @@ export function LobbyScreen() {
             mobileSection !== 'players' && 'hidden xl:flex',
           )}
         >
-          <PlayersPanel
-            players={players}
-            currentPlayerId={player?.id}
-            isHost={isHost}
-            onKickPlayer={(playerId) => void kickPlayer(playerId)}
-            activeMatchParticipantIds={activeMatchParticipantIds}
-            hasActiveMatch={hasActiveMatch}
-            playerCap={room?.playerCap}
-            onChangeAvatar={() => setAvatarPickerOpen(true)}
-          />
-          <AdPlacement placement="lobby-players-rectangle" className="hidden xl:block" />
+          <div className="room-theme-players-anchor">
+            <PlayersPanel
+              players={players}
+              currentPlayerId={player?.id}
+              isHost={isHost}
+              onKickPlayer={(playerId) => void kickPlayer(playerId)}
+              activeMatchParticipantIds={activeMatchParticipantIds}
+              hasActiveMatch={hasActiveMatch}
+              playerCap={room?.playerCap}
+              onChangeAvatar={() => setAvatarPickerOpen(true)}
+            />
+            <AdPlacement placement="lobby-players-rectangle" className="hidden xl:block" />
+            <span className="room-theme-lobby-art" aria-hidden="true" />
+          </div>
         </div>
       </div>
 

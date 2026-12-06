@@ -7,6 +7,7 @@ import { useRoom } from '@/contexts/room-context';
 export function RoomThemeSurface({ children }: { children: ReactNode }) {
   const { room } = useRoom();
   const themeId = sanitizeRoomThemeId(room?.themeId ?? DEFAULT_ROOM_THEME_ID);
+  const hasDocumentArt = themeId === 'cat-cafe';
 
   useLayoutEffect(() => {
     const root = document.documentElement;
@@ -20,7 +21,7 @@ export function RoomThemeSurface({ children }: { children: ReactNode }) {
   return (
     <div className="room-theme-surface flex min-h-full flex-1 flex-col" data-room-theme={themeId}>
       {children}
-      {themeId !== DEFAULT_ROOM_THEME_ID ? (
+      {themeId !== DEFAULT_ROOM_THEME_ID && !hasDocumentArt ? (
         <span className="room-theme-art" aria-hidden="true" />
       ) : null}
     </div>

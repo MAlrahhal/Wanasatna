@@ -164,10 +164,13 @@ export function GameExperienceShell({ children, gameId }: GameExperienceShellPro
 
       <div className="min-h-0 flex-1 lg:grid lg:grid-cols-[minmax(240px,280px)_minmax(0,1fr)_minmax(220px,260px)] lg:gap-2 xl:grid-cols-[300px_minmax(0,1fr)_minmax(220px,260px)]">
         <div className="hidden min-h-0 flex-col gap-3 lg:flex">
-          <GameChatMockPanel
-            className={cn('h-[min(26rem,calc(100dvh-13rem))] max-h-[26rem] min-h-64')}
-          />
-          <AdPlacement placement="game-chat-rectangle" className="hidden xl:block" />
+          <div className="room-theme-game-chat-anchor">
+            <GameChatMockPanel
+              className={cn('h-[min(26rem,calc(100dvh-13rem))] max-h-[26rem] min-h-64')}
+            />
+            <AdPlacement placement="game-chat-rectangle" className="hidden xl:block" />
+            <span className="room-theme-game-art" aria-hidden="true" />
+          </div>
         </div>
         <div className="relative min-w-0" data-game-primary-content>
           {children}
