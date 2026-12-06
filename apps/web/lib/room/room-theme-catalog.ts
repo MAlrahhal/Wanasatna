@@ -15,5 +15,5 @@ export const ROOM_THEME_CATALOG: ReadonlyArray<{
   { id: 'cat-cafe', name: 'مقهى القطط', colors: ['#f7e8d9', '#88543d'] },
   { id: 'enchanted-forest', name: 'غابة سحرية', colors: ['#dce9d7', '#427454'] },
   { id: 'dream-cloud', name: 'سحابة الأحلام', colors: ['#e6eafb', '#705cbd'] },
-  { id: 'friendly-ghost-palace', name: 'قصر الأشباح اللطيفة', colors: ['#e7dff0', '#70518d'] },
+  { id: 'friendly-ghost-palace', name: 'قصر الأشباح اللطيفة', colors: ['#302540', '#cfac78'] },
 ];

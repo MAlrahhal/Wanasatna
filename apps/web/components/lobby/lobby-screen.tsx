@@ -322,7 +322,7 @@ export function LobbyScreen() {
             mobileSection !== 'players' && 'hidden xl:flex',
           )}
         >
-          <div className="room-theme-players-anchor room-theme-dream-players-anchor">
+          <div className="room-theme-players-anchor room-theme-dream-players-anchor" data-mansion-players="">
             <PlayersPanel
               players={players}
               currentPlayerId={player?.id}

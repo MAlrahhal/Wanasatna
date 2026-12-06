@@ -1,0 +1,150 @@
+/* The gallery is painted behind the live room, never over its controls. */
+:root[data-room-theme='friendly-ghost-palace'] {
+  --room-bg: #211931;
+  --room-chrome: #211932;
+  --room-panel: #302540;
+  --room-panel-alt: #413350;
+  --room-border: #80708e;
+  --room-text: #fff5e7;
+  --room-secondary-text: #ece0f6;
+  --room-muted: #dacbe7;
+  --room-accent: #79519e;
+  --room-accent-hover: #895bb3;
+  --room-on-accent: #fff;
+  --room-header: #30213d;
+
+  & .room-theme-surface {
+    overflow-x: clip;
+    background-color: var(--room-bg);
+    background-image:
+      linear-gradient(to bottom, transparent 72%, var(--room-bg)),
+      url('/room-themes/environment/mansion-moon-gallery.webp'),
+      repeating-linear-gradient(
+        45deg,
+        transparent 0 42px,
+        #92795315 43px 44px,
+        transparent 45px 85px
+      ),
+      repeating-linear-gradient(-45deg, #302238 0 42px, #76634925 43px 44px, #302238 45px 85px);
+    background-size:
+      100% var(--hall-height),
+      100% var(--hall-height),
+      auto,
+      auto;
+    background-position: center top;
+    background-repeat: no-repeat, no-repeat, repeat, repeat;
+    background-attachment: scroll;
+    --hall-height: clamp(850px, 65vw, 1380px);
+  }
+  & .room-theme-surface::before,
+  & .room-theme-art {
+    display: none;
+  }
+  & header.bg-wanas-navbar,
+  & :is(.room-theme-refined-header, .room-theme-lobby-header) {
+    background: linear-gradient(104deg, #362039, #271e38 52%, #47283e);
+    border-color: #977d68;
+    box-shadow:
+      inset 0 -2px #bba06a52,
+      0 4px 12px #130e2350;
+  }
+  & :is(.room-theme-cafe-code, .room-theme-lobby-code) {
+    background: linear-gradient(135deg, #412c39, #281e32);
+    border-color: #c2a173;
+    box-shadow:
+      inset 0 0 0 3px #352536,
+      inset 0 0 0 4px #826950;
+  }
+  & :is(.room-theme-cafe-action, .room-theme-lobby-action):hover:not(:disabled) {
+    border-color: #d4ab72;
+  }
+  & .room-theme-surface :focus-visible {
+    outline: 2px solid #ffdf9d;
+    outline-offset: 2px;
+  }
+  & [data-mansion-players] {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    position: relative;
+    min-width: 0;
+  }
+  & [data-mansion-players] > section {
+    border-radius: 1.8rem 1.8rem 0.9rem 0.9rem;
+    border: 1px solid #c9a777;
+    background: linear-gradient(160deg, #49354f, #2c223b 70%);
+    box-shadow:
+      inset 0 0 0 3px #322433,
+      inset 0 0 0 4px #8d715e;
+  }
+  & [data-mansion-players] > section > div:first-child,
+  & .room-theme-chat-panel > div:first-child {
+    background: linear-gradient(105deg, #54334a, #3b2c45 60%, #412f45);
+    border-color: #997e64;
+  }
+  & [data-mansion-players]::after {
+    content: '';
+    position: absolute;
+    top: calc(100% + 12px);
+    right: clamp(-60px, calc((1480px - 100vw) / 4), 0px);
+    width: clamp(210px, 18vw, 310px);
+    aspect-ratio: 1;
+    pointer-events: none;
+    background: var(--room-art) center / contain no-repeat;
+    animation: mansion-drift 8s ease-in-out infinite;
+  }
+  & .room-theme-game-selector .grid > .group:not(:has([aria-pressed='true'])),
+  & .room-theme-dream-game-grid .grid > .group:not(:has([aria-pressed='true'])) {
+    background: linear-gradient(150deg, #48334a 0%, #332742 44%, #2d263c);
+    box-shadow:
+      inset 0 0 0 2px #382a41,
+      inset 0 0 0 3px #9f83552f;
+  }
+  & .grid > .group:has(button[aria-pressed]:enabled):hover {
+    border-color: #e3bc87;
+  }
+}
+@keyframes mansion-drift {
+  50% {
+    transform: translateY(-4px);
+  }
+}
+@media (max-width: 1279px) {
+  :root[data-room-theme='friendly-ghost-palace'] [data-mansion-players]::after {
+    display: none;
+  }
+}
+@media (max-width: 767px) {
+  :root[data-room-theme='friendly-ghost-palace'] {
+    & .room-theme-surface {
+      --hall-height: 780px;
+      background-size:
+        100% var(--hall-height),
+        auto var(--hall-height),
+        auto,
+        auto;
+      background-position:
+        center top,
+        7% top,
+        center,
+        center;
+    }
+    & :is(.room-theme-refined-header, .room-theme-lobby-header)::after {
+      content: '';
+      position: absolute;
+      width: clamp(44px, 14vw, 78px);
+      height: 56px;
+      left: 29%;
+      bottom: 5px;
+      background: var(--room-art) center / contain no-repeat;
+      opacity: 1;
+      mask-image: none;
+      pointer-events: none;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-room-theme='friendly-ghost-palace'] [data-mansion-players]::after {
+    animation: none;
+  }
+}
