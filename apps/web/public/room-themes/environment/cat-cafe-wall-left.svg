@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 1200" fill="none">
+  <defs>
+    <linearGradient id="wood" x2="1"><stop stop-color="#8d5937"/><stop offset=".54" stop-color="#bd8350"/><stop offset="1" stop-color="#855334"/></linearGradient>
+    <linearGradient id="leaf" x2="1" y2="1"><stop stop-color="#9ba76b"/><stop offset="1" stop-color="#5f7950"/></linearGradient>
+  </defs>
+  <path d="M0 0h14v1200H0z" fill="url(#wood)" opacity=".58"/>
+  <path d="M17 0v1200M22 0v1200" stroke="#8e6345" opacity=".2"/>
+  <g stroke="#83674b" stroke-linecap="round" opacity=".29">
+    <path d="M15 66q100 1 104 74t-22 93q-26 19-5 50M16 448q110-2 130 70t-29 108M17 839q96-3 108 86t-14 117" stroke-width="3"/>
+    <path d="M74 91q28-5 35-31M98 147q30-11 43-30M118 526q28-15 35-39M113 937q30-12 37-42" stroke-width="2"/>
+  </g>
+  <g fill="url(#leaf)" opacity=".55">
+    <path d="M71 93q-30-33-34-2 13 18 34 2M101 145q-12-46 19-34 6 20-19 34M99 216q43-27 37 6-18 14-37-6M84 460q-27-31-32-5 13 18 32 5M132 542q-8-45 20-32 3 19-20 32M116 617q38-24 35 3-15 18-35-3M73 858q-28-35-31-7 14 19 31 7M115 929q-8-42 21-29 4 20-21 29M108 1009q38-21 32 6-16 16-32-6"/>
+  </g>
+  <g transform="translate(55 307)" stroke="#946b4b" stroke-width="2" opacity=".43">
+    <path d="M0 0h58v28q0 22-29 22T0 28zM58 10q21-6 21 10t-21 13M-5 51h72M21-9q-6-11 0-21M39-8q-6-10 0-21"/>
+    <path d="M6 11h45" opacity=".45"/>
+  </g>
+  <g transform="translate(62 718)" fill="#ab7f5e" opacity=".28">
+    <ellipse cx="0" cy="16" rx="14" ry="10"/><ellipse cx="-15" cy="0" rx="5" ry="6"/><ellipse cx="-3" cy="-7" rx="5" ry="6"/><ellipse cx="10" cy="-5" rx="5" ry="6"/><ellipse cx="20" cy="4" rx="5" ry="6"/>
+    <ellipse cx="72" cy="56" rx="9" ry="7"/><ellipse cx="61" cy="46" rx="3" ry="4"/><ellipse cx="72" cy="42" rx="3" ry="4"/><ellipse cx="82" cy="47" rx="3" ry="4"/>
+  </g>
+  <g transform="translate(38 1072)" stroke="#a47b57" stroke-width="2" opacity=".4">
+    <ellipse cx="32" cy="19" rx="30" ry="10"/><path d="M4 20q27 15 57 0M16 38q22 6 35 0M84 4q7-14 18 0M103 12q8-13 17 1"/>
+  </g>
+  <g fill="#a67750" opacity=".17"><circle cx="168" cy="210" r="3"/><circle cx="197" cy="416" r="2"/><circle cx="165" cy="680" r="2"/><circle cx="198" cy="982" r="3"/></g>
+</svg>

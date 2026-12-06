@@ -22,15 +22,22 @@ for (const name of ['cat-coffee', 'cat-paws', 'cat-plant']) {
   assert.deepEqual([...readFileSync(path).subarray(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10]);
   assert.ok(statSync(path).size < 240_000);
 }
-for (const name of ['cat-cafe-awning-v2', 'cat-cafe-edge', 'cat-cafe-shelves-v2']) {
+for (const name of ['cat-cafe-awning-v2', 'cat-cafe-edge', 'cat-cafe-shelves-v3']) {
   const path = `${root}public/room-themes/environment/${name}.webp`;
   assert.match(css, new RegExp(`/room-themes/environment/${name}\\.webp`));
   assert.equal(readFileSync(path).toString('ascii', 8, 12), 'WEBP');
   assert.ok(statSync(path).size < 220_000);
 }
-for (const name of ['cat-cafe-floor', 'cat-cafe-motifs']) {
+for (const name of [
+  'cat-cafe-floor',
+  'cat-cafe-motifs',
+  'cat-cafe-wall-left',
+  'cat-cafe-wall-right',
+]) {
   assert.match(css, new RegExp(`/room-themes/environment/${name}\\.svg`));
   assert.ok(statSync(`${root}public/room-themes/environment/${name}.svg`).size < 5000);
 }
+assert.match(css, /repeat-y, repeat-y/);
+assert.match(css, /background-attachment: scroll/);
 
 console.log('PASS Cat Café-only ambience and document-anchored artwork');
