@@ -9,6 +9,7 @@
 @import '../styles/dream-cloud-environment.css';
 @import '../styles/ghost-mansion-environment.css';
 @import '../styles/pink-garden-environment.css';
+@import '../styles/water-garden-environment.css';
 
 @custom-variant dark (&:is(.dark *));
 

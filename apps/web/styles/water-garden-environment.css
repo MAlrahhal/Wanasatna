@@ -1,0 +1,143 @@
+/* Original garden artwork is document-painted; the guardian belongs to the live roster. */
+:root[data-room-theme='still-water'] {
+  --room-bg: #092e38;
+  --room-chrome: #092e38;
+  --room-panel: #103b45;
+  --room-panel-alt: #164950;
+  --room-border: #518388;
+  --room-text: #f0faf5;
+  --room-secondary-text: #d3ece5;
+  --room-muted: #b5d6d5;
+  --room-accent: #206e71;
+  --room-accent-hover: #287e80;
+  --room-on-accent: #fff;
+  --room-header: #0d3440;
+  --water-engraving: url('/room-themes/environment/water-engraving.svg');
+  --water-landscape: url('/room-themes/environment/moonlit-koi-garden.webp');
+
+  & .room-theme-surface {
+    background: var(--water-landscape) center top / cover no-repeat var(--room-bg);
+    background-attachment: scroll;
+  }
+  & .room-theme-surface::before,
+  & .room-theme-art,
+  & :is(.room-theme-lobby-header, .room-theme-refined-header)::after {
+    display: none;
+  }
+  & .lobby-screen-shell {
+    padding-top: clamp(4.5rem, 7vw, 8rem);
+  }
+  & header.bg-wanas-navbar,
+  & :is(.room-theme-lobby-header, .room-theme-refined-header) {
+    background: linear-gradient(115deg, #0b3540, #164e51 62%, #103944);
+    border-color: #729993;
+    box-shadow:
+      inset 0 -1px #dcbb7e66,
+      0 3px 10px #05212545;
+  }
+  & :is(.room-theme-lobby-action, .room-theme-cafe-action) {
+    background-color: #123e46;
+  }
+  & :is(.room-theme-lobby-code, .room-theme-cafe-code) {
+    border-color: #a5b794;
+    background: linear-gradient(145deg, #235b5a, #0a333f);
+    box-shadow:
+      inset 0 0 0 3px #143e47,
+      inset 0 0 0 4px #7da7a05c;
+  }
+  & .lobby-screen-shell .room-theme-dream-panel {
+    background: linear-gradient(145deg, #184d53, #103940 68%);
+    box-shadow:
+      inset 0 1px #accfc740,
+      0 4px 14px #031d2959;
+  }
+  & .room-theme-dream-players-panel {
+    border-radius: 1.7rem 0.9rem 1.7rem 0.9rem;
+  }
+  & :is(.room-theme-dream-players-panel, .room-theme-dream-game-grid) > div:first-child {
+    background:
+      var(--water-engraving) left bottom / 92px auto no-repeat,
+      linear-gradient(115deg, #285957, #12474f);
+    border-color: #679497;
+  }
+  & .room-theme-dream-game-grid .group:not(:has([aria-pressed='true'])) {
+    border-color: #598789;
+    background:
+      var(--water-engraving) left bottom / 61px auto no-repeat,
+      linear-gradient(135deg, #225558, #14424b 68%);
+    box-shadow: inset 0 1px #cbebe433;
+  }
+  & .room-theme-dream-game-grid .group:has([aria-pressed]:enabled):hover {
+    border-color: #d5c394;
+  }
+  & .room-theme-surface :focus-visible {
+    outline: 2px solid #ffe0a5;
+    outline-offset: 2px;
+  }
+  & .room-theme-surface .text-wanas-accent {
+    color: #a6e3da;
+  }
+  & .room-theme-dream-players-anchor {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  & .room-theme-dream-mascot {
+    display: block;
+    align-self: center;
+    width: min(100%, 292px);
+    aspect-ratio: 1199 / 1312;
+    margin-top: 14px;
+    transform: translateX(clamp(0px, calc((100vw - 1440px) / 5), 60px));
+    background: var(--room-art) center / contain no-repeat;
+    pointer-events: none;
+  }
+  & :is(.room-theme-lobby-code, .room-theme-cafe-code) {
+    position: relative;
+  }
+  & :is(.room-theme-lobby-code, .room-theme-cafe-code)::after {
+    content: '';
+    position: absolute;
+    inset: auto 14% 2px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #d6eedc, transparent);
+    opacity: 0.65;
+    pointer-events: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-room-theme='still-water'] .room-theme-lobby-code::after {
+    animation: water-moon-glint 7s ease-in-out infinite alternate;
+  }
+}
+@keyframes water-moon-glint {
+  to {
+    transform: scaleX(0.65);
+    opacity: 0.25;
+  }
+}
+@media (max-width: 1279px) {
+  :root[data-room-theme='still-water'] .room-theme-dream-mascot {
+    width: min(40%, 155px);
+  }
+}
+@media (max-width: 767px) {
+  :root[data-room-theme='still-water'] {
+    & .room-theme-surface {
+      background-position: 20% top;
+    }
+    & .lobby-screen-shell {
+      padding-top: 3.75rem;
+    }
+    & .lobby-screen-shell::before {
+      content: '';
+      position: absolute;
+      top: 4px;
+      right: 6px;
+      width: 54px;
+      height: 55px;
+      background: var(--room-art) center / contain no-repeat;
+      pointer-events: none;
+    }
+  }
+}
