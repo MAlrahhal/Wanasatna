@@ -15,8 +15,20 @@
   --night-session-ornament: url('/room-themes/environment/majlis-lattice.svg');
 
   & .room-theme-surface {
-    background: url('/room-themes/environment/night-terrace.webp') center top / cover no-repeat
-      #171b2a;
+    /* Paint one viewport-sized scene, never enlarge it to the full lobby height. */
+    --night-scene-width: max(100vw, 177.683svh);
+    --night-scene-height: calc(var(--night-scene-width) * 0.562799);
+    background-color: #29252c;
+    background-image:
+      linear-gradient(to bottom, transparent 86%, #29252c),
+      url('/room-themes/environment/night-terrace.webp'),
+      url('/room-themes/environment/night-stone-floor.svg');
+    background-size:
+      100% var(--night-scene-height),
+      var(--night-scene-width) auto,
+      360px 240px;
+    background-position: center top;
+    background-repeat: no-repeat, no-repeat, repeat;
     background-attachment: scroll;
   }
   & .room-theme-surface::before,
@@ -31,22 +43,22 @@
     content: '';
     display: block;
     position: absolute;
-    inset: 240px auto auto max(8px, calc((100% - 1440px) / 2 - 170px));
+    inset: auto;
+    /* Same scale and centre offset as the curtain; hang from its outer tassel. */
+    top: calc(var(--night-scene-width) * 0.132);
+    left: calc((100% - var(--night-scene-width)) / 2 + var(--night-scene-width) * 0.104);
+    width: calc(var(--night-scene-width) * 0.03);
+    aspect-ratio: 180 / 148;
     z-index: -1;
-    width: 180px;
-    height: 148px;
     background:
-      linear-gradient(#b89155, #d3ae6c) 41% top / 1px 14px no-repeat,
+      linear-gradient(#b89155, #d3ae6c) 41% top / 1px 6px no-repeat,
       url('/room-themes/environment/night-hanging-lantern.webp') center bottom / 100% auto no-repeat;
     opacity: 1;
     pointer-events: none;
   }
-  @media (max-width: 1599px) {
+  @media (max-width: 1839px) {
     & .room-theme-surface::before {
-      top: 72px;
-      width: 76px;
-      height: 63px;
-      left: 8px;
+      display: none;
     }
   }
   & header.bg-wanas-navbar,
@@ -153,26 +165,29 @@
     width: min(42%, 168px);
   }
 }
+@media (max-width: 1023px) {
+  :root[data-room-theme='night-majlis'] .room-theme-surface {
+    --night-scene-width: max(1100px, 100vw);
+    background-position:
+      center top,
+      12% top,
+      center;
+  }
+}
 @media (max-width: 767px) {
   :root[data-room-theme='night-majlis'] {
-    & .room-theme-surface::before {
-      top: 0;
-    }
     & .room-theme-surface {
-      background-position: 8% top;
+      --night-scene-width: max(900px, 100vw);
+      background-position:
+        center top,
+        8% top,
+        center;
     }
     & .lobby-screen-shell {
       padding-top: 3.75rem;
     }
     & .lobby-screen-shell::before {
-      content: '';
-      position: absolute;
-      top: 2px;
-      right: 6px;
-      width: 62px;
-      height: 56px;
-      background: var(--room-art) center / contain no-repeat;
-      pointer-events: none;
+      display: none;
     }
   }
 }
