@@ -15,8 +15,19 @@
   --space-ornament: url('/room-themes/environment/station-bevel.svg');
 
   & .room-theme-surface {
-    background: url('/room-themes/environment/space-observatory.webp') center top / cover no-repeat
-      #08172c;
+    --room-scene-width: max(100vw, 177.683svh);
+    --room-scene-height: calc(var(--room-scene-width) * 0.562799);
+    background-color: #08172c;
+    background-image:
+      linear-gradient(to bottom, transparent 86%, #08172c),
+      url('/room-themes/environment/space-observatory.webp'),
+      repeating-linear-gradient(90deg, transparent 0 119px, #7ed6ee0a 120px 121px);
+    background-size:
+      100% var(--room-scene-height),
+      var(--room-scene-width) auto,
+      240px 240px;
+    background-position: center top;
+    background-repeat: no-repeat, no-repeat, repeat;
     background-attachment: scroll;
   }
   & .room-theme-surface::before,
@@ -124,10 +135,19 @@
     width: min(42%, 168px);
   }
 }
+@media (max-width: 1023px) {
+  :root[data-room-theme='space'] .room-theme-surface {
+    --room-scene-width: max(1100px, 100vw);
+  }
+}
 @media (max-width: 767px) {
   :root[data-room-theme='space'] {
     & .room-theme-surface {
-      background-position: 14% top;
+      --room-scene-width: max(900px, 100vw);
+      background-position:
+        center top,
+        14% top,
+        center;
     }
     & .lobby-screen-shell {
       padding-top: 3.75rem;

@@ -28,13 +28,14 @@
       repeating-linear-gradient(-45deg, #302238 0 42px, #76634925 43px 44px, #302238 45px 85px);
     background-size:
       100% var(--hall-height),
-      100% var(--hall-height),
+      var(--room-scene-width) auto,
       auto,
       auto;
     background-position: center top;
     background-repeat: no-repeat, no-repeat, repeat, repeat;
     background-attachment: scroll;
-    --hall-height: clamp(850px, 65vw, 1380px);
+    --room-scene-width: max(100vw, 177.683svh);
+    --hall-height: calc(var(--room-scene-width) * 0.562799);
   }
   & .room-theme-surface::before,
   & .room-theme-art {
@@ -114,13 +115,18 @@
     display: none;
   }
 }
+@media (max-width: 1023px) {
+  :root[data-room-theme='friendly-ghost-palace'] .room-theme-surface {
+    --room-scene-width: max(1100px, 100vw);
+  }
+}
 @media (max-width: 767px) {
   :root[data-room-theme='friendly-ghost-palace'] {
     & .room-theme-surface {
-      --hall-height: 780px;
+      --room-scene-width: max(900px, 100vw);
       background-size:
         100% var(--hall-height),
-        auto var(--hall-height),
+        var(--room-scene-width) auto,
         auto,
         auto;
       background-position:

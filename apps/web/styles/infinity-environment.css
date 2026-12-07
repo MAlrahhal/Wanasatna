@@ -15,8 +15,20 @@
   --infinity-ornament: url('/room-themes/environment/celestial-filigree.svg');
 
   & .room-theme-surface {
-    background: url('/room-themes/environment/infinity-realm.webp') center top / cover no-repeat
-      #0c102d;
+    /* One viewport-sized scene; extra room content must never magnify the artwork. */
+    --room-scene-width: max(100vw, 177.683svh);
+    --room-scene-height: calc(var(--room-scene-width) * 0.562799);
+    background-color: #0c102d;
+    background-image:
+      linear-gradient(to bottom, transparent 86%, #0c102d),
+      url('/room-themes/environment/infinity-realm.webp'),
+      radial-gradient(circle at 45px 36px, #dcc5f333 0 1px, transparent 2px);
+    background-size:
+      100% var(--room-scene-height),
+      var(--room-scene-width) auto,
+      290px 240px;
+    background-position: center top;
+    background-repeat: no-repeat, no-repeat, repeat;
     background-attachment: scroll;
   }
   & .room-theme-surface::before,
@@ -135,6 +147,11 @@
     width: min(42%, 168px);
   }
 }
+@media (max-width: 1023px) {
+  :root[data-room-theme='infinity'] .room-theme-surface {
+    --room-scene-width: max(1100px, 100vw);
+  }
+}
 @media (max-width: 767px) {
   :root[data-room-theme='infinity'] {
     & .lobby-screen-shell::after {
@@ -143,7 +160,11 @@
       height: 48px;
     }
     & .room-theme-surface {
-      background-position: 82% top;
+      --room-scene-width: max(900px, 100vw);
+      background-position:
+        center top,
+        82% top,
+        center;
     }
     & .lobby-screen-shell {
       padding-top: 3.75rem;

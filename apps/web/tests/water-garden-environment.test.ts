@@ -7,7 +7,7 @@ const css = readFileSync(
 );
 assert.deepEqual(
   [...css.matchAll(/:root\[data-room-theme='([^']+)'\]/g)].map((m) => m[1]),
-  ['still-water', 'still-water', 'still-water', 'still-water'],
+  ['still-water', 'still-water', 'still-water', 'still-water', 'still-water'],
 );
 assert.doesNotMatch(css, /position:\s*(fixed|sticky)|background-attachment:\s*fixed/);
 assert.match(css, /background-attachment: scroll/);

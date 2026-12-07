@@ -16,7 +16,18 @@
   --water-landscape: url('/room-themes/environment/moonlit-koi-garden.webp');
 
   & .room-theme-surface {
-    background: var(--water-landscape) center top / cover no-repeat var(--room-bg);
+    --room-scene-width: max(100vw, 177.683svh);
+    --room-scene-height: calc(var(--room-scene-width) * 0.562799);
+    background-color: var(--room-bg);
+    background-image:
+      linear-gradient(to bottom, transparent 86%, var(--room-bg)), var(--water-landscape),
+      repeating-linear-gradient(0deg, transparent 0 71px, #a6e3da0a 72px 73px);
+    background-size:
+      100% var(--room-scene-height),
+      var(--room-scene-width) auto,
+      240px 144px;
+    background-position: center top;
+    background-repeat: no-repeat, no-repeat, repeat;
     background-attachment: scroll;
   }
   & .room-theme-surface::before,
@@ -121,10 +132,19 @@
     width: min(40%, 155px);
   }
 }
+@media (max-width: 1023px) {
+  :root[data-room-theme='still-water'] .room-theme-surface {
+    --room-scene-width: max(1100px, 100vw);
+  }
+}
 @media (max-width: 767px) {
   :root[data-room-theme='still-water'] {
     & .room-theme-surface {
-      background-position: 20% top;
+      --room-scene-width: max(900px, 100vw);
+      background-position:
+        center top,
+        20% top,
+        center;
     }
     & .lobby-screen-shell {
       padding-top: 3.75rem;

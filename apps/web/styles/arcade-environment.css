@@ -15,8 +15,19 @@
   --arcade-ornament: url('/room-themes/environment/arcade-pixels.svg');
 
   & .room-theme-surface {
-    background: url('/room-themes/environment/arcade-hall.webp') center top / cover no-repeat
-      #150e28;
+    --room-scene-width: max(100vw, 177.683svh);
+    --room-scene-height: calc(var(--room-scene-width) * 0.562799);
+    background-color: #150e28;
+    background-image:
+      linear-gradient(to bottom, transparent 86%, #150e28),
+      url('/room-themes/environment/arcade-hall.webp'),
+      repeating-linear-gradient(0deg, transparent 0 95px, #d65bb10a 96px 97px);
+    background-size:
+      100% var(--room-scene-height),
+      var(--room-scene-width) auto,
+      192px 192px;
+    background-position: center top;
+    background-repeat: no-repeat, no-repeat, repeat;
     background-attachment: scroll;
   }
   & .room-theme-surface::before,
@@ -130,10 +141,19 @@
     width: min(42%, 168px);
   }
 }
+@media (max-width: 1023px) {
+  :root[data-room-theme='arcade'] .room-theme-surface {
+    --room-scene-width: max(1100px, 100vw);
+  }
+}
 @media (max-width: 767px) {
   :root[data-room-theme='arcade'] {
     & .room-theme-surface {
-      background-position: 83% top;
+      --room-scene-width: max(900px, 100vw);
+      background-position:
+        center top,
+        83% top,
+        center;
     }
     & .lobby-screen-shell {
       padding-top: 3.75rem;

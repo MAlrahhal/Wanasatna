@@ -15,10 +15,11 @@
 
   & .room-theme-surface {
     overflow-x: clip;
-    --orchard-height: clamp(860px, 64vw, 1320px);
+    --room-scene-width: max(100vw, 177.683svh);
+    --orchard-height: calc(var(--room-scene-width) * 0.562799);
     background:
       linear-gradient(transparent 75%, #f5e5d4) center top / 100% var(--orchard-height) no-repeat,
-      url('/room-themes/environment/pink-orchard.webp') center top / 100% var(--orchard-height)
+      url('/room-themes/environment/pink-orchard.webp') center top / var(--room-scene-width) auto
         no-repeat,
       repeating-linear-gradient(45deg, transparent 0 13px, #bba18110 13px 14px) #f5e5d4;
     background-attachment: scroll;
@@ -106,12 +107,17 @@
     display: none;
   }
 }
+@media (max-width: 1023px) {
+  :root[data-room-theme='pink-world'] .room-theme-surface {
+    --room-scene-width: max(1100px, 100vw);
+  }
+}
 @media (max-width: 767px) {
   :root[data-room-theme='pink-world'] .room-theme-surface {
-    --orchard-height: 820px;
+    --room-scene-width: max(900px, 100vw);
     background-size:
       100% var(--orchard-height),
-      auto var(--orchard-height),
+      var(--room-scene-width) auto,
       auto;
     background-position:
       center top,
