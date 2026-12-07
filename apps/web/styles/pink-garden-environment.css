@@ -1,0 +1,139 @@
+/* A document-painted orchard; the room's interactive layer remains independent. */
+:root[data-room-theme='pink-world'] {
+  --room-bg: #f5e5d4;
+  --room-chrome: #f7dae0;
+  --room-panel: #fff8ef;
+  --room-panel-alt: #f9e9e3;
+  --room-border: #cfaa98;
+  --room-text: #66223b;
+  --room-secondary-text: #754354;
+  --room-muted: #765160;
+  --room-accent: #a3355e;
+  --room-accent-hover: #872c4d;
+  --room-header: #733953;
+  --spray: url('/room-themes/environment/pink-garden-spray.svg');
+
+  & .room-theme-surface {
+    overflow-x: clip;
+    --orchard-height: clamp(860px, 64vw, 1320px);
+    background:
+      linear-gradient(transparent 75%, #f5e5d4) center top / 100% var(--orchard-height) no-repeat,
+      url('/room-themes/environment/pink-orchard.webp') center top / 100% var(--orchard-height)
+        no-repeat,
+      repeating-linear-gradient(45deg, transparent 0 13px, #bba18110 13px 14px) #f5e5d4;
+    background-attachment: scroll;
+  }
+  & .room-theme-surface::before,
+  & .room-theme-art {
+    display: none;
+  }
+  & header.bg-wanas-navbar,
+  & :is(.room-theme-lobby-header, .room-theme-refined-header) {
+    background: linear-gradient(108deg, #6a364e, #80405b 66%, #86495f);
+    border-color: #b98e6e;
+    box-shadow:
+      inset 0 -2px #e5b98277,
+      0 3px 10px #562d321a;
+  }
+  & :is(.room-theme-lobby-code, .room-theme-cafe-code) {
+    background: linear-gradient(155deg, #fff8e9, #fae1d9);
+    border-color: #c3915e;
+    box-shadow:
+      inset 0 0 0 3px #fff5e6,
+      inset 0 0 0 4px #d0a47b;
+  }
+  & :is(.room-theme-lobby-code, .room-theme-cafe-code) * {
+    color: #752943;
+    text-shadow: none;
+  }
+  & .room-theme-surface :focus-visible {
+    outline: 3px solid #943457;
+    outline-offset: 2px;
+  }
+  & .room-theme-dream-players-anchor {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 0.75rem;
+  }
+  & .room-theme-dream-players-panel {
+    background: linear-gradient(140deg, #fffaf1, #fce9e5);
+    border: 1px solid #c18d6c;
+    border-radius: 1.25rem 0.75rem 1.25rem 0.75rem;
+    box-shadow:
+      inset 0 0 0 3px #fff6e9,
+      inset 0 0 0 4px #e1bc99,
+      0 4px 14px #70354926;
+  }
+  & .room-theme-dream-players-panel > div:first-child {
+    background:
+      var(--spray) left 8px center / min(42%, 115px) auto no-repeat,
+      linear-gradient(125deg, #fff7ed, #f7d7dc);
+  }
+  & .room-theme-dream-game-grid .group:not(:has([aria-pressed='true'])) {
+    background: linear-gradient(145deg, #fffaf0, #fae7e4);
+    box-shadow:
+      inset 0 0 0 3px #fff5eb,
+      inset 0 0 0 4px #d2ad934c;
+  }
+  & .room-theme-dream-game-grid .group:has(button[aria-pressed]:enabled):hover {
+    border-color: #a64b69;
+  }
+  & .room-theme-dream-players-anchor::after {
+    content: '';
+    position: absolute;
+    top: calc(100% + 12px);
+    right: clamp(-54px, calc((1480px - 100vw) / 4), 0px);
+    width: clamp(216px, 19vw, 324px);
+    aspect-ratio: 1;
+    pointer-events: none;
+    background: var(--room-art) center / contain no-repeat;
+  }
+  & .room-theme-dream-players-panel > div:first-child {
+    animation: orchard-ribbon 8s ease-in-out infinite alternate;
+  }
+}
+@keyframes orchard-ribbon {
+  to {
+    background-position:
+      left 8px calc(50% + 2px),
+      center;
+  }
+}
+@media (max-width: 1279px) {
+  :root[data-room-theme='pink-world'] .room-theme-dream-players-anchor::after {
+    display: none;
+  }
+}
+@media (max-width: 767px) {
+  :root[data-room-theme='pink-world'] .room-theme-surface {
+    --orchard-height: 820px;
+    background-size:
+      100% var(--orchard-height),
+      auto var(--orchard-height),
+      auto;
+    background-position:
+      center top,
+      12% top,
+      center;
+  }
+  :root[data-room-theme='pink-world']
+    :is(.room-theme-lobby-header, .room-theme-refined-header)::after {
+    content: '';
+    position: absolute;
+    bottom: 4px;
+    left: 30%;
+    width: clamp(46px, 14vw, 74px);
+    height: 56px;
+    background: var(--room-art) center / contain no-repeat;
+    mask-image: none;
+    opacity: 1;
+    pointer-events: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-room-theme='pink-world'] .room-theme-dream-players-panel > div:first-child {
+    animation: none;
+  }
+}

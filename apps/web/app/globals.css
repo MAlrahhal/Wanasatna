@@ -8,6 +8,7 @@
 @import '../styles/enchanted-forest-environment.css';
 @import '../styles/dream-cloud-environment.css';
 @import '../styles/ghost-mansion-environment.css';
+@import '../styles/pink-garden-environment.css';
 
 @custom-variant dark (&:is(.dark *));
 

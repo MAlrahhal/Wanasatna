@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="58" viewBox="0 0 160 58" fill="none">
+<defs>
+ <radialGradient id="silk"><stop stop-color="#ffd5d8"/><stop offset=".55" stop-color="#ef97ab"/><stop offset="1" stop-color="#c86382"/></radialGradient>
+ <g id="b"><path id="p" d="M0 0C-4-2-7-7-4-10Q-2-12 0-9Q3-13 5-10C7-6 4-2 0 0Z" fill="#ffd8df" stroke="#d98c9b" stroke-width=".7"/><use href="#p" transform="rotate(72)"/><use href="#p" transform="rotate(144)"/><use href="#p" transform="rotate(216)"/><use href="#p" transform="rotate(288)"/><circle r="2.6" fill="#cb984f"/></g>
+ <path id="l" d="M0 0Q3-11 16-9Q12-1 0 0Z" fill="#8da47b" stroke="#697e5b" stroke-width=".6"/>
+</defs>
+<path d="M3 33Q38 4 83 22T156 15M27 19Q34 11 39 5M105 26L120 9" stroke="#a67b58" stroke-width="1.5"/>
+<use href="#l" transform="translate(13 26) rotate(-14)"/><use href="#l" transform="translate(45 15) rotate(65)"/><use href="#l" transform="translate(101 25)"/><use href="#l" transform="translate(135 23) rotate(25)"/>
+<use href="#b" transform="translate(26 22) scale(.75)"/><use href="#b" transform="translate(38 8) scale(.45)"/><use href="#b" transform="translate(113 20) scale(.8)"/><use href="#b" transform="translate(123 10) scale(.48)"/>
+<g stroke="#a65070" stroke-width="1" stroke-linejoin="round" fill="url(#silk)"><path d="M74 19Q69 37 51 43L60 43L61 50Q77 39 78 21M78 20Q89 36 105 32L100 39L104 43Q84 42 75 21"/><path d="M76 20Q45-9 51 21Q52 34 76 21Q98 4 101 12Q109 33 77 23Z"/><path d="M73 17Q76 14 80 18L81 24L74 25Z"/></g>
+</svg>
