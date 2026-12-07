@@ -10,6 +10,10 @@
 @import '../styles/ghost-mansion-environment.css';
 @import '../styles/pink-garden-environment.css';
 @import '../styles/water-garden-environment.css';
+@import '../styles/infinity-environment.css';
+@import '../styles/space-environment.css';
+@import '../styles/arcade-environment.css';
+@import '../styles/night-session-environment.css';
 
 @custom-variant dark (&:is(.dark *));
 

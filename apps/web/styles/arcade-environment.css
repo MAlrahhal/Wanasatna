@@ -1,0 +1,152 @@
+/* Original arcade environment; all scenery belongs to the document. */
+:root[data-room-theme='arcade'] {
+  --room-bg: #150e28;
+  --room-chrome: #21142f;
+  --room-panel: #211733;
+  --room-panel-alt: #35213f;
+  --room-border: #a067ad;
+  --room-text: #fff5ff;
+  --room-secondary-text: #fff5ff;
+  --room-muted: #debcdf;
+  --room-accent: #8b356f;
+  --room-accent-hover: #a04485;
+  --room-on-accent: #fff;
+  --room-header: #21142f;
+  --arcade-ornament: url('/room-themes/environment/arcade-pixels.svg');
+
+  & .room-theme-surface {
+    background: url('/room-themes/environment/arcade-hall.webp') center top / cover no-repeat
+      #150e28;
+    background-attachment: scroll;
+  }
+  & .room-theme-surface::before,
+  & .room-theme-art,
+  & :is(.room-theme-lobby-header, .room-theme-refined-header)::after {
+    display: none;
+  }
+  & .lobby-screen-shell {
+    padding-top: clamp(3.5rem, 5vw, 6rem);
+  }
+  & header.bg-wanas-navbar,
+  & :is(.room-theme-lobby-header, .room-theme-refined-header) {
+    background: linear-gradient(115deg, #21142f, #211733 65%, #21142f);
+    border-color: #a067ad;
+    box-shadow:
+      inset 0 -1px #66d1e566,
+      0 3px 12px #05081755;
+  }
+  & :is(.room-theme-lobby-action, .room-theme-cafe-action) {
+    background-color: #211733;
+    border-color: #a067ad;
+  }
+  & :is(.room-theme-lobby-code, .room-theme-cafe-code) {
+    background:
+      var(--arcade-ornament) left bottom / 74px auto no-repeat,
+      #21142f;
+    border-color: #66d1e5;
+    box-shadow:
+      inset 0 0 0 3px #21142f,
+      inset 0 0 0 4px #a067ad66;
+    position: relative;
+  }
+  & .lobby-screen-shell .room-theme-dream-panel {
+    background: linear-gradient(140deg, #35213f, #211733 58%);
+    box-shadow:
+      inset 0 1px #66d1e555,
+      0 4px 14px #03071950;
+  }
+  & :is(.room-theme-dream-players-panel, .room-theme-dream-game-grid) > div:first-child {
+    background:
+      var(--arcade-ornament) left bottom / 112px auto no-repeat,
+      #35213f;
+    border-color: #a067ad;
+  }
+  & .room-theme-dream-game-grid .group:not(:has([aria-pressed='true'])) {
+    background:
+      var(--arcade-ornament) left bottom / 78px auto no-repeat,
+      linear-gradient(145deg, #35213f, #211733 65%);
+    border-color: #a067ad;
+    box-shadow: inset 0 1px #66d1e533;
+  }
+  & .room-theme-dream-game-grid .group:has([aria-pressed]:enabled):hover {
+    border-color: #66d1e5;
+  }
+  & .room-theme-surface :focus-visible {
+    outline: 2px solid #f7b1e7;
+    outline-offset: 3px;
+  }
+  & .room-theme-surface .text-wanas-accent {
+    color: #f7b1e7;
+  }
+  & .room-theme-dream-players-anchor {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  & .room-theme-dream-players-panel {
+    border-radius: 1.35rem;
+    border-top-color: #e791d2;
+    border-bottom-color: #69c7d8;
+    box-shadow:
+      inset 3px 0 #d65bb148,
+      inset -3px 0 #64baca38,
+      0 4px 14px #14071e60;
+  }
+  & .room-theme-dream-game-grid .group:nth-child(even) {
+    border-bottom-color: #63bccb;
+  }
+  & .room-theme-dream-mascot {
+    display: block;
+    align-self: center;
+    width: min(100%, 300px);
+    aspect-ratio: 1312 / 1199;
+    margin-top: 14px;
+    transform: translateX(clamp(0px, calc((100vw - 1440px) / 5), 60px));
+    background: var(--room-art) center / contain no-repeat;
+    pointer-events: none;
+  }
+  & :is(.room-theme-lobby-code, .room-theme-cafe-code)::after {
+    content: '';
+    position: absolute;
+    inset: auto 18% 2px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #66d1e5, transparent);
+    pointer-events: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-room-theme='arcade'] :is(.room-theme-lobby-code, .room-theme-cafe-code)::after {
+    animation: arcade-shimmer 9s ease-in-out infinite alternate;
+  }
+}
+@keyframes arcade-shimmer {
+  to {
+    opacity: 0.3;
+    transform: scaleX(0.65);
+  }
+}
+@media (max-width: 1279px) {
+  :root[data-room-theme='arcade'] .room-theme-dream-mascot {
+    width: min(42%, 168px);
+  }
+}
+@media (max-width: 767px) {
+  :root[data-room-theme='arcade'] {
+    & .room-theme-surface {
+      background-position: 83% top;
+    }
+    & .lobby-screen-shell {
+      padding-top: 3.75rem;
+    }
+    & .lobby-screen-shell::before {
+      content: '';
+      position: absolute;
+      top: 2px;
+      right: 6px;
+      width: 62px;
+      height: 56px;
+      background: var(--room-art) center / contain no-repeat;
+      pointer-events: none;
+    }
+  }
+}

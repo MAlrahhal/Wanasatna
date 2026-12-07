@@ -1,0 +1,146 @@
+/* Original space environment; all scenery belongs to the document. */
+:root[data-room-theme='space'] {
+  --room-bg: #08172c;
+  --room-chrome: #0c233b;
+  --room-panel: #0c233b;
+  --room-panel-alt: #15344e;
+  --room-border: #547e9c;
+  --room-text: #f0f8ff;
+  --room-secondary-text: #f0f8ff;
+  --room-muted: #b9d5e8;
+  --room-accent: #175a83;
+  --room-accent-hover: #216c98;
+  --room-on-accent: #fff;
+  --room-header: #0c233b;
+  --space-ornament: url('/room-themes/environment/station-bevel.svg');
+
+  & .room-theme-surface {
+    background: url('/room-themes/environment/space-observatory.webp') center top / cover no-repeat
+      #08172c;
+    background-attachment: scroll;
+  }
+  & .room-theme-surface::before,
+  & .room-theme-art,
+  & :is(.room-theme-lobby-header, .room-theme-refined-header)::after {
+    display: none;
+  }
+  & .lobby-screen-shell {
+    padding-top: clamp(3.5rem, 5vw, 6rem);
+  }
+  & header.bg-wanas-navbar,
+  & :is(.room-theme-lobby-header, .room-theme-refined-header) {
+    background: linear-gradient(115deg, #0c233b, #0c233b 65%, #0c233b);
+    border-color: #547e9c;
+    box-shadow:
+      inset 0 -1px #7ed6ee66,
+      0 3px 12px #05081755;
+  }
+  & :is(.room-theme-lobby-action, .room-theme-cafe-action) {
+    background-color: #0c233b;
+    border-color: #547e9c;
+  }
+  & :is(.room-theme-lobby-code, .room-theme-cafe-code) {
+    background:
+      var(--space-ornament) left bottom / 74px auto no-repeat,
+      #0c233b;
+    border-color: #7ed6ee;
+    box-shadow:
+      inset 0 0 0 3px #0c233b,
+      inset 0 0 0 4px #547e9c66;
+    position: relative;
+  }
+  & .lobby-screen-shell .room-theme-dream-panel {
+    background: linear-gradient(140deg, #15344e, #0c233b 58%);
+    box-shadow:
+      inset 0 1px #7ed6ee55,
+      0 4px 14px #03071950;
+  }
+  & :is(.room-theme-dream-players-panel, .room-theme-dream-game-grid) > div:first-child {
+    background:
+      var(--space-ornament) left bottom / 112px auto no-repeat,
+      #15344e;
+    border-color: #547e9c;
+  }
+  & .room-theme-dream-game-grid .group:not(:has([aria-pressed='true'])) {
+    background:
+      var(--space-ornament) left bottom / 78px auto no-repeat,
+      linear-gradient(145deg, #15344e, #0c233b 65%);
+    border-color: #547e9c;
+    box-shadow: inset 0 1px #7ed6ee33;
+  }
+  & .room-theme-dream-game-grid .group:has([aria-pressed]:enabled):hover {
+    border-color: #7ed6ee;
+  }
+  & .room-theme-surface :focus-visible {
+    outline: 2px solid #9ee3f7;
+    outline-offset: 3px;
+  }
+  & .room-theme-surface .text-wanas-accent {
+    color: #9ee3f7;
+  }
+  & .room-theme-dream-players-anchor {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  & .room-theme-dream-players-panel,
+  & .room-theme-dream-game-grid .group {
+    border-radius: 0.45rem 1.25rem 0.45rem 1.25rem;
+    border-top-color: #91b9ca;
+    border-bottom-color: #3698ba;
+  }
+  & .room-theme-dream-mascot {
+    display: block;
+    align-self: center;
+    width: min(100%, 300px);
+    aspect-ratio: 1312 / 1199;
+    margin-top: 14px;
+    transform: translateX(clamp(0px, calc((100vw - 1440px) / 5), 60px));
+    background: var(--room-art) center / contain no-repeat;
+    pointer-events: none;
+  }
+  & :is(.room-theme-lobby-code, .room-theme-cafe-code)::after {
+    content: '';
+    position: absolute;
+    inset: auto 18% 2px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #7ed6ee, transparent);
+    pointer-events: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-room-theme='space'] :is(.room-theme-lobby-code, .room-theme-cafe-code)::after {
+    animation: space-shimmer 9s ease-in-out infinite alternate;
+  }
+}
+@keyframes space-shimmer {
+  to {
+    opacity: 0.3;
+    transform: scaleX(0.65);
+  }
+}
+@media (max-width: 1279px) {
+  :root[data-room-theme='space'] .room-theme-dream-mascot {
+    width: min(42%, 168px);
+  }
+}
+@media (max-width: 767px) {
+  :root[data-room-theme='space'] {
+    & .room-theme-surface {
+      background-position: 14% top;
+    }
+    & .lobby-screen-shell {
+      padding-top: 3.75rem;
+    }
+    & .lobby-screen-shell::before {
+      content: '';
+      position: absolute;
+      top: 2px;
+      right: 6px;
+      width: 62px;
+      height: 56px;
+      background: var(--room-art) center / contain no-repeat;
+      pointer-events: none;
+    }
+  }
+}
