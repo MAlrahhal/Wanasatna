@@ -31,7 +31,7 @@
     content: '';
     display: block;
     position: absolute;
-    inset: 320px auto auto max(8px, calc((100% - 1440px) / 2 - 170px));
+    inset: 240px auto auto max(8px, calc((100% - 1440px) / 2 - 170px));
     z-index: -1;
     width: 180px;
     height: 148px;
@@ -119,7 +119,7 @@
       #382930;
   }
   & .room-theme-dream-mascot {
-    display: block;
+    display: none;
     align-self: center;
     width: min(100%, 300px);
     aspect-ratio: 1312 / 1199;
