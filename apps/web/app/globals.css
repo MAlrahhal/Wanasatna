@@ -14,6 +14,7 @@
 @import '../styles/space-environment.css';
 @import '../styles/arcade-environment.css';
 @import '../styles/night-session-environment.css';
+@import '../styles/room-environment-continuations.css';
 
 @custom-variant dark (&:is(.dark *));
 

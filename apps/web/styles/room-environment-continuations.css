@@ -1,0 +1,69 @@
+/* Extend only the scenery, not the room layout or the viewport-sized upper scene. */
+:root[data-room-theme='night-majlis'] .room-theme-surface {
+  --room-continuation: url('/room-themes/environment/night-continuation.svg');
+  --room-continuation-width: var(--night-scene-width);
+  --room-continuation-top: calc(var(--night-scene-height) * 0.74);
+  --room-continuation-blend: calc(var(--night-scene-height) * 0.22);
+}
+:root[data-room-theme='arcade'] .room-theme-surface {
+  --room-continuation: url('/room-themes/environment/arcade-continuation.svg');
+}
+:root[data-room-theme='space'] .room-theme-surface {
+  --room-continuation: url('/room-themes/environment/space-continuation.svg');
+}
+:root[data-room-theme='infinity'] .room-theme-surface {
+  --room-continuation: url('/room-themes/environment/infinity-continuation.svg');
+}
+:root[data-room-theme='still-water'] .room-theme-surface {
+  --room-continuation: url('/room-themes/environment/water-continuation.svg');
+}
+:root[data-room-theme='pink-world'] .room-theme-surface {
+  --room-continuation: url('/room-themes/environment/pink-continuation.svg');
+  --room-continuation-top: calc(var(--orchard-height) * 0.74);
+  --room-continuation-blend: calc(var(--orchard-height) * 0.22);
+}
+:root[data-room-theme='friendly-ghost-palace'] .room-theme-surface {
+  --room-continuation: url('/room-themes/environment/ghost-continuation.svg');
+  --room-continuation-top: calc(var(--hall-height) * 0.74);
+  --room-continuation-blend: calc(var(--hall-height) * 0.22);
+}
+:root[data-room-theme='dream-cloud'] .room-theme-surface {
+  --room-continuation: url('/room-themes/environment/dream-cloud-foreground-v2.webp');
+  --room-continuation-top: 1450px;
+  --room-continuation-width: max(1300px, 100vw);
+  --room-continuation-blend: 200px;
+}
+
+:root:is(
+    [data-room-theme='night-majlis'],
+    [data-room-theme='arcade'],
+    [data-room-theme='space'],
+    [data-room-theme='infinity'],
+    [data-room-theme='still-water'],
+    [data-room-theme='pink-world'],
+    [data-room-theme='friendly-ghost-palace'],
+    [data-room-theme='dream-cloud']
+  )
+  .room-theme-surface::after {
+  content: '';
+  position: absolute;
+  /* Clamp to the surface so short gameplay/results pages gain no decorative scroll area. */
+  inset: min(var(--room-continuation-top, calc(var(--room-scene-height) * 0.74)), 100%) 0 0;
+  z-index: -1;
+  background: var(--room-continuation) center top /
+    var(--room-continuation-width, var(--room-scene-width)) auto repeat-y;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #000 var(--room-continuation-blend, calc(var(--room-scene-height) * 0.22))
+  );
+  pointer-events: none;
+}
+
+@media (max-width: 767px) {
+  :root[data-room-theme='dream-cloud'] .room-theme-surface {
+    --room-continuation-top: 1100px;
+    --room-continuation-width: 780px;
+    --room-continuation-blend: 120px;
+  }
+}
