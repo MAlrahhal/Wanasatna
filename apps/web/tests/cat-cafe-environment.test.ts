@@ -28,16 +28,33 @@ for (const name of ['cat-cafe-awning-v2', 'cat-cafe-edge', 'cat-cafe-shelves-v3'
   assert.equal(readFileSync(path).toString('ascii', 8, 12), 'WEBP');
   assert.ok(statSync(path).size < 220_000);
 }
-for (const name of [
-  'cat-cafe-floor',
-  'cat-cafe-motifs',
-  'cat-cafe-wall-left',
-  'cat-cafe-wall-right',
-]) {
+for (const name of ['cat-cafe-motifs', 'cat-cafe-wall-left', 'cat-cafe-wall-right']) {
   assert.match(css, new RegExp(`/room-themes/environment/${name}\\.svg`));
   assert.ok(statSync(`${root}public/room-themes/environment/${name}.svg`).size < 5000);
 }
 assert.match(css, /repeat-y, repeat-y/);
 assert.match(css, /background-attachment: scroll/);
+assert.ok(
+  [...css.matchAll(/:root\[data-room-theme='([^']+)'\]/g)].every((m) => m[1] === 'cat-cafe'),
+);
+assert.doesNotMatch(css, /position:\s*(fixed|sticky)|background-attachment:\s*fixed/);
+assert.match(css, /--cafe-scene-width: max\(1440px, 100vw\)/);
+assert.match(css, /--cafe-scene-width: 900px/);
+assert.match(css, /--cafe-scene-height: calc\(var\(--cafe-scene-width\) \* 0\.562799\)/);
+assert.match(css, /\.room-theme-surface::after\s*\{[^}]*position: absolute/);
+assert.match(css, /inset: min\(/);
+assert.match(css, /var\(--cafe-scene-width\) auto repeat-y/);
+assert.match(css, /mask-image: linear-gradient/);
+const scene = `${root}public/room-themes/environment/cat-cafe-room-v2.webp`;
+assert.match(css, /cat-cafe-room-v2\.webp/);
+assert.equal(readFileSync(scene).toString('ascii', 8, 12), 'WEBP');
+assert.ok(statSync(scene).size < 300_000);
+const continuation = `${root}public/room-themes/environment/cat-cafe-wood-continuation.svg`;
+assert.match(css, /cat-cafe-wood-continuation\.svg/);
+const svg = readFileSync(continuation, 'utf8');
+assert.match(svg, /mask="url\(#join\)"/);
+assert.match(svg, /data:image\/webp;base64,/);
+assert.doesNotMatch(svg, /<script|foreignObject|onload=|<text|href="https?:/i);
+assert.ok(statSync(continuation).size < 120_000);
 
 console.log('PASS Cat Café-only ambience and document-anchored artwork');

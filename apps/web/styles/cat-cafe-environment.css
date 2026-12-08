@@ -13,14 +13,18 @@
   --room-header: #613a29;
 }
 :root[data-room-theme='cat-cafe'] .room-theme-surface {
+  --cafe-scene-width: max(1440px, 100vw);
+  --cafe-scene-height: calc(var(--cafe-scene-width) * 0.562799);
+  --cafe-scene-offset: 0px;
   overflow-x: clip;
   background-attachment: scroll;
   background-image:
     url('/room-themes/environment/cat-cafe-awning-v2.webp'),
+    url('/room-themes/environment/cat-cafe-room-v2.webp'),
     url('/room-themes/environment/cat-cafe-edge.webp'),
     url('/room-themes/environment/cat-cafe-shelves-v3.webp'),
     url('/room-themes/accents/cat-paws.png'), url('/room-themes/accents/cat-plant.png'),
-    url('/room-themes/accents/cat-coffee.png'), url('/room-themes/environment/cat-cafe-floor.svg'),
+    url('/room-themes/accents/cat-coffee.png'),
     url('/room-themes/environment/cat-cafe-wall-left.svg'),
     url('/room-themes/environment/cat-cafe-wall-right.svg'),
     url('/room-themes/environment/cat-cafe-motifs.svg'),
@@ -28,12 +32,12 @@
     linear-gradient(180deg, #f7ead8, #f3e2cd 58%, #ecd4ba);
   background-size:
     100% auto,
+    var(--cafe-scene-width) auto,
     clamp(260px, 19vw, 360px) auto,
     clamp(220px, 16vw, 290px) auto,
     70px auto,
     66px auto,
     64px auto,
-    100% 175px,
     clamp(130px, 11vw, 210px) auto,
     clamp(130px, 11vw, 210px) auto,
     560px 440px,
@@ -41,12 +45,12 @@
     auto;
   background-position:
     center top,
+    center top var(--cafe-scene-offset),
     left top 80px,
     right top 94px,
     right 11vw top 880px,
     right 4vw top 1190px,
     left 12vw top 1260px,
-    center top 825px,
     left top 80px,
     right top 80px,
     left top,
@@ -58,6 +62,16 @@
 }
 :root[data-room-theme='cat-cafe'] .room-theme-surface::before {
   display: none;
+}
+:root[data-room-theme='cat-cafe'] .room-theme-surface::after {
+  content: '';
+  position: absolute;
+  inset: min(calc(var(--cafe-scene-offset) + var(--cafe-scene-height) * 0.86), 100%) 0 0;
+  z-index: -1;
+  background: url('/room-themes/environment/cat-cafe-wood-continuation.svg') center top /
+    var(--cafe-scene-width) auto repeat-y;
+  mask-image: linear-gradient(to bottom, transparent, #000 calc(var(--cafe-scene-height) * 0.14));
+  pointer-events: none;
 }
 :root[data-room-theme='cat-cafe'] header.bg-wanas-navbar {
   background: linear-gradient(180deg, #6d432f, #543121);
@@ -208,11 +222,13 @@
     z-index: 1;
   }
   :root[data-room-theme='cat-cafe'] .room-theme-surface {
+    --cafe-scene-width: 900px;
+    --cafe-scene-offset: 156px;
     background-image:
       url('/room-themes/environment/cat-cafe-awning-v2.webp'),
       url('/room-themes/accents/cat-paws.png'), url('/room-themes/accents/cat-plant.png'),
       url('/room-themes/accents/cat-coffee.png'),
-      url('/room-themes/environment/cat-cafe-floor.svg'),
+      url('/room-themes/environment/cat-cafe-room-v2.webp'),
       url('/room-themes/environment/cat-cafe-motifs.svg'),
       linear-gradient(180deg, #f7ead8, #f3e2cd 58%, #ecd4ba);
     background-size:
@@ -220,7 +236,7 @@
       38px auto,
       54px auto,
       42px auto,
-      100% 110px,
+      var(--cafe-scene-width) auto,
       290px 250px,
       auto;
     background-position:
@@ -228,7 +244,7 @@
       left -10px top 235px,
       right -14px top 520px,
       left -16px top 735px,
-      center bottom,
+      center top var(--cafe-scene-offset),
       left top,
       center;
     background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat, no-repeat;
