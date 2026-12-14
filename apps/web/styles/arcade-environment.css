@@ -1,5 +1,6 @@
 /* Original arcade environment; all scenery belongs to the document. */
 :root[data-room-theme='arcade'] {
+  --room-art: none;
   --room-bg: #150e28;
   --room-chrome: #21142f;
   --room-panel: #211733;
@@ -107,7 +108,7 @@
     border-bottom-color: #63bccb;
   }
   & .room-theme-dream-mascot {
-    display: block;
+    display: none;
     align-self: center;
     width: min(100%, 300px);
     aspect-ratio: 1312 / 1199;
@@ -159,14 +160,7 @@
       padding-top: 3.75rem;
     }
     & .lobby-screen-shell::before {
-      content: '';
-      position: absolute;
-      top: 2px;
-      right: 6px;
-      width: 62px;
-      height: 56px;
-      background: var(--room-art) center / contain no-repeat;
-      pointer-events: none;
+      display: none;
     }
   }
 }

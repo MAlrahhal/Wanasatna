@@ -1,5 +1,6 @@
 /* Original space environment; all scenery belongs to the document. */
 :root[data-room-theme='space'] {
+  --room-art: none;
   --room-bg: #08172c;
   --room-chrome: #0c233b;
   --room-panel: #0c233b;
@@ -101,7 +102,7 @@
     border-bottom-color: #3698ba;
   }
   & .room-theme-dream-mascot {
-    display: block;
+    display: none;
     align-self: center;
     width: min(100%, 300px);
     aspect-ratio: 1312 / 1199;
@@ -153,14 +154,7 @@
       padding-top: 3.75rem;
     }
     & .lobby-screen-shell::before {
-      content: '';
-      position: absolute;
-      top: 2px;
-      right: 6px;
-      width: 62px;
-      height: 56px;
-      background: var(--room-art) center / contain no-repeat;
-      pointer-events: none;
+      display: none;
     }
   }
 }

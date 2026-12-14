@@ -1,5 +1,6 @@
 /* Original garden artwork is document-painted; the guardian belongs to the live roster. */
 :root[data-room-theme='still-water'] {
+  --room-art: none;
   --room-bg: #092e38;
   --room-chrome: #092e38;
   --room-panel: #103b45;
@@ -94,7 +95,7 @@
     min-width: 0;
   }
   & .room-theme-dream-mascot {
-    display: block;
+    display: none;
     align-self: center;
     width: min(100%, 292px);
     aspect-ratio: 1199 / 1312;
@@ -150,14 +151,7 @@
       padding-top: 3.75rem;
     }
     & .lobby-screen-shell::before {
-      content: '';
-      position: absolute;
-      top: 4px;
-      right: 6px;
-      width: 54px;
-      height: 55px;
-      background: var(--room-art) center / contain no-repeat;
-      pointer-events: none;
+      display: none;
     }
   }
 }
