@@ -16,7 +16,12 @@ import {
   stopImposterDrawPhaseTimer,
 } from './phase-timer.js';
 import { applyRoundScores } from './scoring.js';
-import { createRoundState, resolveVotingDurationSeconds, withRound } from './state.js';
+import {
+  createRoundState,
+  protectFirstInformedTurn,
+  resolveVotingDurationSeconds,
+  withRound,
+} from './state.js';
 import { deleteImposterDrawState, setImposterDrawState } from './store.js';
 import {
   applyVote,
@@ -52,8 +57,16 @@ export function startDrawingPhase(
     return match;
   }
 
+  const shell = getGameShellByRoomId(roomId);
+
   const nextMatch = withRound(match, {
     ...match.round,
+    drawingOrder: protectFirstInformedTurn(
+      match.round.drawingOrder,
+      match.round.impostorPlayerId,
+      shell ? getConnectedParticipantIds(shell, match) : match.playerIds,
+      false,
+    ),
     gamePhase: 'drawing-turns',
     turnId: randomUUID(),
     currentDrawerIndex: 0,
@@ -112,8 +125,22 @@ export function advanceDrawingTurn(
     return startVotingPhase(io, roomId, match);
   }
 
+  const shell = getGameShellByRoomId(roomId);
+  const missedFirstTurn =
+    nextIndex === 1 &&
+    shell &&
+    !getConnectedParticipantIds(shell, match).includes(match.round.drawingOrder[0]!);
+
   const nextMatch = withRound(match, {
     ...match.round,
+    drawingOrder: missedFirstTurn
+      ? protectFirstInformedTurn(
+          match.round.drawingOrder,
+          match.round.impostorPlayerId,
+          getConnectedParticipantIds(shell, match),
+          true,
+        )
+      : match.round.drawingOrder,
     turnId: randomUUID(),
     currentDrawerIndex: nextIndex,
     currentTurnStrokeIds: [],
@@ -400,15 +427,19 @@ export function continueFromRoundResults(
 }
 
 export function completeMatch(io: Server, roomId: string): void {
-  persistCompletedMatchThen(roomId, () => {
-    clearImposterDrawPhaseTimerRuntime(roomId);
-    deleteImposterDrawState(roomId);
+  persistCompletedMatchThen(
+    roomId,
+    () => {
+      clearImposterDrawPhaseTimerRuntime(roomId);
+      deleteImposterDrawState(roomId);
 
-    const shell = getGameShellByRoomId(roomId);
-    if (!shell) {
-      return;
-    }
+      const shell = getGameShellByRoomId(roomId);
+      if (!shell) {
+        return;
+      }
 
-    teardownShellAndReturnToLobby(io, roomId);
-  }, io);
+      teardownShellAndReturnToLobby(io, roomId);
+    },
+    io,
+  );
 }

@@ -39,7 +39,7 @@ async function runTest(name: string, fn: () => Promise<void>): Promise<void> {
   } catch (error) {
     failed += 1;
     console.error(`FAIL ${name}`);
-    console.error(error instanceof Error ? error.stack ?? error.message : error);
+    console.error(error instanceof Error ? (error.stack ?? error.message) : error);
   }
 }
 
@@ -117,8 +117,7 @@ async function createRoomWithPlayers(playerCount: number): Promise<TestClient[]>
   }
 
   await waitFor(
-    async () =>
-      clients.every((client) => client.roster.length === playerCount) ? true : null,
+    async () => (clients.every((client) => client.roster.length === playerCount) ? true : null),
     10000,
     'roster sync',
     200,
@@ -146,10 +145,14 @@ async function startImposterDraw(clients: TestClient[]): Promise<void> {
     200,
   );
 
-  await waitFor(async () => {
-    const view = await syncView(host.socket);
-    return view.gamePhase === 'briefing' ? view : null;
-  }, 15000, 'briefing phase');
+  await waitFor(
+    async () => {
+      const view = await syncView(host.socket);
+      return view.gamePhase === 'briefing' ? view : null;
+    },
+    15000,
+    'briefing phase',
+  );
 }
 
 async function disconnectAll(clients: TestClient[]): Promise<void> {
@@ -183,10 +186,14 @@ async function acknowledgeBriefing(clients: TestClient[]): Promise<ImposterDrawP
     assert.ok(res.success, res.error?.message ?? 'ack briefing');
   }
 
-  return waitFor(async () => {
-    const view = await syncView(clients[0]!.socket);
-    return view.gamePhase === 'drawing-turns' ? view : null;
-  }, 10000, 'drawing after briefing ack');
+  return waitFor(
+    async () => {
+      const view = await syncView(clients[0]!.socket);
+      return view.gamePhase === 'drawing-turns' ? view : null;
+    },
+    10000,
+    'drawing after briefing ack',
+  );
 }
 
 async function waitForPhase(
@@ -195,10 +202,14 @@ async function waitForPhase(
   label: string,
   timeoutMs = 30000,
 ): Promise<ImposterDrawPlayerView> {
-  return waitFor(async () => {
-    const view = await syncView(host.socket);
-    return view.gamePhase === phase ? view : null;
-  }, timeoutMs, label);
+  return waitFor(
+    async () => {
+      const view = await syncView(host.socket);
+      return view.gamePhase === phase ? view : null;
+    },
+    timeoutMs,
+    label,
+  );
 }
 
 async function playThroughDrawing(
@@ -211,7 +222,6 @@ async function playThroughDrawing(
   let view = initialView;
 
   while (view.gamePhase === 'drawing-turns') {
-
     const drawerId = view.currentDrawerPlayerId;
     assert.ok(drawerId);
     drawers.push(drawerId);
@@ -256,23 +266,27 @@ async function playThroughDrawing(
 
     previousTurnId = drawerView.turnId;
 
-    view = await waitFor(async () => {
-      const next = await syncView(host.socket);
-      if (next.gamePhase === 'voting') {
-        return next;
-      }
-      if (
-        next.gamePhase === 'drawing-turns' &&
-        next.currentDrawerPlayerId &&
-        next.currentDrawerPlayerId !== drawerId
-      ) {
-        return next;
-      }
-      if (next.gamePhase === 'drawing-turns' && next.turnId !== drawerView.turnId) {
-        return next;
-      }
-      return null;
-    }, 10000, 'next drawer or voting');
+    view = await waitFor(
+      async () => {
+        const next = await syncView(host.socket);
+        if (next.gamePhase === 'voting') {
+          return next;
+        }
+        if (
+          next.gamePhase === 'drawing-turns' &&
+          next.currentDrawerPlayerId &&
+          next.currentDrawerPlayerId !== drawerId
+        ) {
+          return next;
+        }
+        if (next.gamePhase === 'drawing-turns' && next.turnId !== drawerView.turnId) {
+          return next;
+        }
+        return null;
+      },
+      10000,
+      'next drawer or voting',
+    );
   }
 
   return drawers;
@@ -315,7 +329,9 @@ async function completeVotingAndGuess(
   const guessViews = await Promise.all(
     clients.map(async (client) => ({ client, view: await syncView(client.socket) })),
   );
-  const impostor = guessViews.find((entry) => entry.view.role === 'impostor' && entry.view.canGuessImage);
+  const impostor = guessViews.find(
+    (entry) => entry.view.role === 'impostor' && entry.view.canGuessImage,
+  );
   assert.ok(impostor, 'impostor guesser');
   assert.equal(impostor.view.referenceImage, null);
   assert.ok(impostor.view.impostorGuessOptions.length >= 2);
@@ -418,8 +434,9 @@ async function completeVotingAndGuess(
   }
 
   const wrongOption =
-    impostor.view.impostorGuessOptions.find((option) => option !== impostor.view.revealedAnswerLabel) ??
-    impostor.view.impostorGuessOptions[0]!;
+    impostor.view.impostorGuessOptions.find(
+      (option) => option !== impostor.view.revealedAnswerLabel,
+    ) ?? impostor.view.impostorGuessOptions[0]!;
   const guessRes = await ack<{ success: boolean; data?: { view: ImposterDrawPlayerView } }>(
     impostor.client.socket,
     IMPOSTER_DRAW_SUBMIT_IMAGE_GUESS_EVENT,
@@ -461,13 +478,24 @@ async function runCompleteMatch(playerCount: number): Promise<void> {
 
     for (let round = 1; round <= 3; round += 1) {
       if (round > 1) {
-        await waitFor(async () => {
-          const view = await syncView(host.socket);
-          return view.gamePhase === 'briefing' && view.currentRound === round ? view : null;
-        }, 20000, `round ${round} briefing`);
+        await waitFor(
+          async () => {
+            const view = await syncView(host.socket);
+            return view.gamePhase === 'briefing' && view.currentRound === round ? view : null;
+          },
+          20000,
+          `round ${round} briefing`,
+        );
       }
 
       const drawingView = await acknowledgeBriefing(clients);
+      const firstDrawer = clients.find((client) => client.id === drawingView.currentDrawerPlayerId);
+      assert.ok(firstDrawer);
+      assert.equal((await syncView(firstDrawer.socket)).role, 'crew');
+      assert.deepEqual(
+        [...drawingView.drawingOrder].sort(),
+        clients.map((client) => client.id).sort(),
+      );
       const drawers = await playThroughDrawing(clients, drawingView);
       assert.equal(drawers.length, playerCount, `every player draws once in round ${round}`);
 
@@ -514,10 +542,7 @@ async function runCompleteMatch(playerCount: number): Promise<void> {
       'game-shell-start-from-lobby',
       { gameId: IMPOSTER_DRAW_GAME_ID },
     );
-    assert.ok(
-      restartRes.success,
-      restartRes.error?.message ?? 'Game A → Lobby → Game B must work',
-    );
+    assert.ok(restartRes.success, restartRes.error?.message ?? 'Game A → Lobby → Game B must work');
   } finally {
     await disconnectAll(clients);
   }

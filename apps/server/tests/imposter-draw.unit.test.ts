@@ -29,6 +29,7 @@ import {
   createMatchState,
   createRoundState,
   pickImpostorPlayerId,
+  protectFirstInformedTurn,
   resolveTotalRounds,
   resolveTurnDurationSeconds,
   serializeImposterDrawState,
@@ -37,9 +38,39 @@ import {
 import { resolveImpostorVotedOut } from '../src/modules/game/plugins/imposter-draw/voting.js';
 
 registerGameContent(IMPOSTER_DRAW_GAME_ID);
-
 let passed = 0;
 let failed = 0;
+
+test('first turn is informed while impostor retains every later position', () => {
+  const positions = new Set<number>();
+  for (const count of [3, 4, 8]) {
+    for (let i = 0; i < 300; i++) {
+      const ids = makePlayers(count).map((player) => player.id);
+      const { round } = createRoundState('room-1', {
+        playerIds: ids,
+        usedImageTexts: [],
+        previousImpostorPlayerId: null,
+      });
+      assert.notEqual(round.drawingOrder[0], round.impostorPlayerId);
+      assert.deepEqual([...round.drawingOrder].sort(), [...ids].sort());
+      positions.add(round.drawingOrder.indexOf(round.impostorPlayerId));
+    }
+  }
+  assert.deepEqual([...positions].sort(), [1, 2, 3, 4, 5, 6, 7]);
+});
+
+test('a disconnected first informed drawer cannot make the impostor draw first', () => {
+  assert.deepEqual(protectFirstInformedTurn(['p1', 'p2', 'p3'], 'p2', ['p2', 'p3'], true), [
+    'p1',
+    'p3',
+    'p2',
+  ]);
+  assert.deepEqual(protectFirstInformedTurn(['p1', 'p2', 'p3'], 'p2', ['p2', 'p3'], false), [
+    'p3',
+    'p2',
+    'p1',
+  ]);
+});
 
 function test(name: string, fn: () => void): void {
   try {
@@ -253,10 +284,7 @@ test('guess-result messages and answer label after resolve', () => {
       impostorGuessedCorrectly: false,
     }),
   });
-  assert.equal(
-    buildImposterDrawPlayerView(wrong, 'p1', shell).guessResultMessage,
-    'إجابة خاطئة!',
-  );
+  assert.equal(buildImposterDrawPlayerView(wrong, 'p1', shell).guessResultMessage, 'إجابة خاطئة!');
 });
 
 test('player view has no vote distribution field', () => {

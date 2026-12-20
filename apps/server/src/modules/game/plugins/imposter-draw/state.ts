@@ -56,11 +56,30 @@ function shufflePlayerIds(playerIds: string[]): string[] {
   return copy;
 }
 
+export function protectFirstInformedTurn(
+  order: readonly string[],
+  impostorId: string,
+  connectedIds: readonly string[],
+  firstTurnWasMissed: boolean,
+): string[] {
+  const next = [...order];
+  const connected = new Set(connectedIds);
+  const first = firstTurnWasMissed ? 1 : 0;
+  if (next[first] !== impostorId && connected.has(next[first]!)) return next;
+  const replacement = next.findIndex(
+    (id, index) => index > first && id !== impostorId && connected.has(id),
+  );
+  if (replacement !== -1) [next[first], next[replacement]] = [next[replacement]!, next[first]!];
+  return next;
+}
+
 export function resolveTotalRounds(roomId?: string): number {
   if (!roomId) {
     return IMPOSTER_DRAW_DEFAULT_ROUNDS;
   }
-  return effectiveGameSettings(IMPOSTER_DRAW_GAME_ID, roomId).rounds ?? IMPOSTER_DRAW_DEFAULT_ROUNDS;
+  return (
+    effectiveGameSettings(IMPOSTER_DRAW_GAME_ID, roomId).rounds ?? IMPOSTER_DRAW_DEFAULT_ROUNDS
+  );
 }
 
 export function resolveTurnDurationSeconds(roomId?: string): number {
@@ -113,11 +132,11 @@ export function createRoundState(
 ): { round: ImposterDrawRoundState; usedImageTexts: string[] } {
   const imageEntry = pickImposterDrawImage(roomId, match.usedImageTexts);
   const turnDurationSeconds = resolveTurnDurationSeconds(roomId);
-  const drawingOrder = shufflePlayerIds([...match.playerIds]);
-  const impostorPlayerId = pickImpostorPlayerId(
-    match.playerIds,
-    match.previousImpostorPlayerId,
-  );
+  const impostorPlayerId = pickImpostorPlayerId(match.playerIds, match.previousImpostorPlayerId);
+  const drawingOrder = shufflePlayerIds(match.playerIds.filter((id) => id !== impostorPlayerId));
+  // Every valid insertion except index zero is equally likely.
+  const impostorIndex = 1 + Math.floor(Math.random() * drawingOrder.length);
+  drawingOrder.splice(impostorIndex, 0, impostorPlayerId);
 
   return {
     round: {
@@ -260,8 +279,7 @@ export function buildImposterDrawSpectatorView(
       ? (match.playerNames[round.impostorPlayerId] ?? 'لاعب')
       : null,
     impostorVotedOut: revealIdentity ? round.impostorVotedOut : null,
-    impostorGuessOptions:
-      round.gamePhase === 'impostor-guess' ? round.impostorGuessOptions : [],
+    impostorGuessOptions: round.gamePhase === 'impostor-guess' ? round.impostorGuessOptions : [],
     canGuessImage: false,
     hasSubmittedImageGuess: false,
     selectedImageGuess: revealAnswer ? round.selectedImageGuess : null,

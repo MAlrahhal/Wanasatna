@@ -262,6 +262,17 @@ test('قطة aliases accept قط without morphological stemming', () => {
   assert.equal(isCorrectGuess('فيل', 'قطة', aliases), false);
 });
 
+test('television variants share one canonical drawing and reject partial or unrelated guesses', () => {
+  const aliases = getDrawGuessAliases('تلفاز');
+  for (const answer of ['تلفاز', 'تلفزيون', 'تليفزيون']) {
+    assert.equal(isCorrectGuess(answer, 'تلفاز', aliases), true, answer);
+  }
+  assert.equal(isCorrectGuess('  \u200fتلفاز\u200e  ', 'تلفاز', aliases), true);
+  for (const answer of ['', 'تلف', 'ريموت', 'شاشة']) {
+    assert.equal(isCorrectGuess(answer, 'تلفاز', aliases), false, answer);
+  }
+});
+
 test('approved high-confidence aliases match; unrelated guesses stay wrong', () => {
   const cases = [
     ['كلب', 'كلبة'],
